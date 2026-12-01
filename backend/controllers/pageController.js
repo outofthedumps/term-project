@@ -277,3 +277,6 @@ exports.shop = (req, res) => {
 
   res.render("item-catelog", { items, timePeriods, categories });
 };
+exports.login = (req, res) => {
+  res.render("login");
+};
