@@ -12,5 +12,6 @@ router.get("/profile", pages.profile);
 router.get("/profile/:section", pages.profile);
 router.get("/checkout", pages.checkout);
 router.get("/shop", pages.shop);
+router.get("/login", pages.login);
 
 module.exports = router;
