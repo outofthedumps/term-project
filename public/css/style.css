@@ -1712,7 +1712,83 @@ fieldset.catalog-filter-group {
     text-align: right;
   }
 }
+/* Login page */
 
+.login-page,
+.login-page * {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 65vh;
+  padding: 40px 4% 56px;
+  background: #f8f4e9;
+  color: #191919;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  border: 2px solid #191919;
+  background: #fffdf7;
+  box-shadow: 8px 8px 0 #333333;
+}
+
+.login-header {
+  padding: clamp(20px, 3vw, 32px);
+  border-bottom: 2px solid #191919;
+  background: var(--site-yellow);
+  background-image: url("/images/pulp-grain.svg");
+}
+
+.login-title {
+  margin: 0 0 8px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.login-header p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.login-body {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.login-body .profile-button {
+  width: 100%;
+}
+
+.login-footer {
+  margin: 24px 0 0;
+  font-size: 14px;
+}
+
+.login-footer a {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.login-page :focus-visible {
+  outline: 3px solid #191919;
+  outline-offset: 4px;
+}
+
+.login-forgot {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
 
 
 

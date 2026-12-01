@@ -1,0 +1,35 @@
+extends layout.pug
+
+block content
+  section.login-page
+    .login-card
+      header.login-header
+        h1.login-title Log in
+        p Pick up where you left off.
+
+      .login-body
+        form.profile-form
+          .profile-field
+            label(for="email") Email
+            input#email(
+              type="email"
+              name="email"
+              placeholder="name@company.com"
+              autocomplete="email"
+            )
+
+          .profile-field
+            label(for="password") Password
+            input#password(
+              type="password"
+              name="password"
+              autocomplete="current-password"
+            )
+
+          a.login-forgot(href="/forgot-password") Forgot password?
+
+          button.profile-button(type="button") Log in
+
+        p.login-footer
+          | New here? 
+          a(href="#") Create an account
