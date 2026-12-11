@@ -1,16 +1,15 @@
 // Each controller chooses a Pug template from public/views.
 
 exports.home = (req, res) => {
-  // Temporary records for the layout. Replace these with database results later.
-  const featuredItems = Array.from({ length: 3 }, (_, index) => ({
-    id: index + 1,
-    name: `Featured item ${index + 1}`,
-    category: "Category",
-    description: "An item description will appear here.",
-    price: null,
-    imageUrl: null,
-    badge: "Featured"
-  }));
+  const allItems = require("../data/shopItems");
+
+  // Ids of the items to feature on the home page.
+  const featuredIds = [7, 9, 20];
+
+  const featuredItems = featuredIds
+    .map(id => allItems.find(item => item.id === id))
+    .filter(Boolean)
+    .map(item => ({ ...item, badge: "Featured" }));
 
   res.render("home", { featuredItems });
 };
@@ -261,15 +260,7 @@ exports.checkout = (req, res) => {
 
 exports.shop = (req, res) => {
   // Temporary records for previewing the catalog layout.
-  const items = Array.from({ length: 20 }, (_, index) => ({
-    id: index + 1,
-    name: `Item ${index + 1}`,
-    category: "Category",
-    description: "An item description will appear here.",
-    price: null,
-    imageUrl: null,
-    badge: null
-  }));
+  const items = require("../data/shopItems");
 
   // Supply the available filter values from your database later.
   const timePeriods = [];
@@ -277,6 +268,7 @@ exports.shop = (req, res) => {
 
   res.render("item-catelog", { items, timePeriods, categories });
 };
+
 exports.login = (req, res) => {
   res.render("login");
 };
