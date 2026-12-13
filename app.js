@@ -1,21 +1,32 @@
-const express = require("express");
-const path = require("node:path");
-const pageRoutes = require("./routes/pageRoutes");
+// Assemble the site in one place so a test can build it without starting server.js.
+const express = require("express"); // Load the library that handles web requests.
+const path = require("node:path"); // Build file paths that work across operating systems.
+const pageRoutes = require("./routes/pageRoutes"); // Load the list of URLs and their handlers.
 
-function createApp() {
-  const app = express();
-  const publicDirectory = path.resolve(__dirname, "public");
+function createApp() { // Build a new copy of the Express application.
+  const app = express(); // Create the application that receives requests.
+  const publicDirectory = path.resolve(__dirname, "public"); // Locate assets beside this file, regardless of the working directory.
 
-  // Express renders the Pug source directly; no generated HTML files are needed.
-  app.set("views", path.join(__dirname, "views"));
-  app.set("view engine", "pug");
+  // A controller can now call res.render("home") to turn views/home.pug into HTML.
+  app.set("views", path.join(__dirname, "views")); // Look for templates in the root views folder.
+  app.set("view engine", "pug"); // Use Pug to fill those templates with the controller's data.
 
-  // Only assets are public. Pug source and package files are not served.
-  app.use("/css", express.static(path.join(publicDirectory, "css")));
-  app.use("/images", express.static(path.join(publicDirectory, "images")));
-  app.use("/", pageRoutes);
+  // Check the two public asset folders first, then try the page routes in order.
+  app.use("/css", express.static(path.join(publicDirectory, "css"))); // Map stylesheet URLs to public/css.
+  app.use("/images", express.static(path.join(publicDirectory, "images"))); // Map picture URLs to public/images.
+  app.use("/", pageRoutes); // Let the router handle page requests such as /shop.
 
-  function sendErrorPage(res, status, title, message) {
+  // Build a fallback page directly so an error in a Pug file cannot block the error message.
+  function sendErrorPage(res, status, title, message) { // Accept a response, HTTP code and two short messages.
+    // The lines inside the backticks go to the browser as written.
+    // The first line sets the HTTP status, sends HTML and declares the document type.
+    // The html tag identifies English as the page language.
+    // The head selects UTF-8 and puts the error title and site name in the browser tab.
+    // The body starts the visible part of the page.
+    // The heading repeats the error title on the page.
+    // The first paragraph explains what happened.
+    // The second paragraph links back to the home page.
+    // The last two tags close the visible content and the document, and the send call returns.
     res.status(status).type("html").send(`<!DOCTYPE html>
 <html lang="en">
   <head><meta charset="UTF-8"><title>${title} | History Showroom</title></head>
@@ -23,23 +34,26 @@ function createApp() {
     <h1>${title}</h1>
     <p>${message}</p>
     <p><a href="/">Return to the home page</a></p>
+
   </body>
 </html>`);
-  }
+  } // End the fallback page builder.
 
-  app.use((req, res) => {
-    sendErrorPage(res, 404, "Page not found", "That page does not exist.");
-  });
+  // Reaching this point without a response means no page or asset matched.
+  app.use((req, res) => { // Catch requests that passed through all the routes above.
+    sendErrorPage(res, 404, "Page not found", "That page does not exist."); // Tell the visitor the URL is unknown.
+  }); // End the missing-page handler.
 
-  app.use((error, req, res, next) => {
-    console.error(error);
-    if (res.headersSent) return next(error);
+  // Express recognizes an error handler by its four parameters, including next.
+  app.use((error, req, res, next) => { // Receive failures from earlier handlers, including template errors.
+    console.error(error); // Keep the full details in the server terminal.
+    if (res.headersSent) return next(error); // Pass the error along if the response has already started.
 
-    const message = "Please try again in a moment.";
-    sendErrorPage(res, 500, "Unable to display this page", message);
-  });
+    const message = "Please try again in a moment."; // Give visitors a short explanation.
+    sendErrorPage(res, 500, "Unable to display this page", message); // Send a server error page.
+  }); // End the error handler.
 
-  return app;
-}
+  return app; // Give the configured application back to the caller.
+} // End application setup.
 
-module.exports = createApp;
+module.exports = createApp; // Make the setup function available to server.js.
