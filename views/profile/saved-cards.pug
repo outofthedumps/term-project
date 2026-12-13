@@ -1,0 +1,54 @@
+//- The saved cards panel shares the main account frame. Only the profileContent block changes.
+//- Inherit the identity header and sidebar from the profile template one folder up.
+extends ../profile
+
+//- Replace the default order and cart overview with this panel.
+block profileContent
+  //- Group the saved cards content in its own account section.
+  //- aria-labelledby — Use the heading below to label the panel for screen readers.
+  //- ) — Finish the opening tag for this section.
+  section.profile-section.profile-panel(
+    aria-labelledby="profile-cards-heading"
+  )
+    //- Link back to the order and cart overview.
+    a.profile-back(href="/profile") ← Back to profile
+
+    //- Name the saved cards panel and provide the ID used above.
+    h2#profile-cards-heading Saved cards
+
+    //- Check whether the controller returned any usable card summaries.
+    if savedCards.length
+      //- Start a list of saved payment methods.
+      ul.profile-list
+        //- Display one summary per card.
+        each card in savedCards
+          //- Group the brand, expiration and last four digits in a row.
+          li.profile-saved-card
+            //- Keep the brand and expiration together in the first column.
+            div
+              //- Print the brand or the controller’s default label.
+              h3.profile-item-name= card.brand
+              //- Show the prepared month and year or an unavailable label.
+              p.profile-meta Expiration: #{card.expiryLabel}
+
+            //- Identify the payment method using just the final four digits.
+            p.profile-card-number Ending in #{card.last4}
+
+      //- The following else handles accounts with no usable saved cards.
+    else
+      //- Explain where future payment summaries will appear.
+      p.profile-empty Your saved cards will appear here.
+
+    //- Explain why the Add card button is unavailable.
+    p#profile-cards-note.profile-muted Card management is not available yet.
+
+    //- Show the planned saved cards action.
+    //- type — Keep this button from submitting a form.
+    //- disabled — Leave the unfinished action inactive.
+    //- aria-describedby — Connect the control to the explanation above for screen readers.
+    //- ) — Close the tag and show Add card.
+    button.profile-button(
+      type="button"
+      disabled
+      aria-describedby="profile-cards-note"
+    ) Add card

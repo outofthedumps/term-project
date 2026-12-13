@@ -1,0 +1,76 @@
+//- GET /login displays this form. The existing router does not yet provide a POST handler for authentication.
+//- Reuse the site’s shared page layout.
+extends layout.pug
+
+//- Insert the sign-in panel into the main area.
+block content
+  //- Apply the page spacing around the login panel.
+  section.login-page
+    //- Group the heading, form and account link into a card.
+    .login-card
+      //- Keep the heading and introductory line in the colored header.
+      header.login-header
+        //- Give the page a main heading.
+        h1.login-title Log in
+        //- Show a short invitation beneath the title.
+        p Pick up where you left off.
+
+      //- Group the feedback, form and registration link.
+      .login-body
+        //- Check for an error message supplied by the server.
+        if error
+          //- Display that message as an alert when present.
+          p.profile-notice(role="alert")= error
+
+        //- Send credentials in the body of a POST request to /login when submitted.
+        form.profile-form(method="POST" action="/login")
+          //- Keep the email label and field together.
+          .profile-field
+            //- Connect the label to the input named by its ID.
+            label(for="email") Email
+            //- Ask for the account email.
+            //- type — Let the browser check the email format.
+            //- name — Use email as the submitted field name.
+            //- value — Redisplay an email supplied by the controller, if available.
+            //- autocomplete — Tell the browser which saved address it can suggest.
+            //- required — Require a value before submission.
+            //- autofocus — Ask the browser to place the cursor here on load.
+            //- ) — Close the email input.
+            input#email(
+              type="email"
+              name="email"
+              value=email
+              autocomplete="email"
+              required
+              autofocus
+            )
+
+          //- Keep the password label and field together.
+          .profile-field
+            //- Connect this label to the password input.
+            label(for="password") Password
+            //- Ask for the current password.
+            //- type — Mask the characters as the visitor types.
+            //- name — Name the submitted password field.
+            //- autocomplete — Let a password manager recognize an existing account password.
+            //- required — Require a password before the form can submit.
+            //- ) — Close the password input.
+            input#password(
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            )
+
+          //- Keep the existing placeholder link for password recovery.
+          a.login-forgot(href="#") Forgot password?
+
+          //- Submit the form when the visitor selects Log in.
+          button.profile-button(type="submit") Log in
+
+        //- Put the invitation to register below the form.
+        p.login-footer
+          //- Print the introductory words and the space before the link.
+          | New here? 
+          //- Point to the planned registration page at /register.
+          a(href="/register") Create an account

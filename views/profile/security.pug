@@ -1,0 +1,34 @@
+//- The security panel shares the main account frame. Only the profileContent block changes.
+//- Inherit the identity header and sidebar from the profile template one folder up.
+extends ../profile
+
+//- Replace the default order and cart overview with this panel.
+block profileContent
+  //- Group the security content in its own account section.
+  //- aria-labelledby — Use the heading below to label the panel for screen readers.
+  //- ) — Finish the opening tag for this section.
+  section.profile-section.profile-panel(
+    aria-labelledby="profile-security-heading"
+  )
+    //- Link back to the order and cart overview.
+    a.profile-back(href="/profile") ← Back to profile
+
+    //- Name the security panel and provide the ID used above.
+    h2#profile-security-heading Security
+
+    //- Show where the account’s security options will appear.
+    p.profile-empty Your account security options will appear here.
+
+    //- Explain why the Change password button is unavailable.
+    p#profile-security-note.profile-muted Password changes are not available yet.
+
+    //- Show the planned security action.
+    //- type — Keep this button from submitting a form.
+    //- disabled — Leave the unfinished action inactive.
+    //- aria-describedby — Connect the control to the explanation above for screen readers.
+    //- ) — Close the tag and show Change password.
+    button.profile-button(
+      type="button"
+      disabled
+      aria-describedby="profile-security-note"
+    ) Change password

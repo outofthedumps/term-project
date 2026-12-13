@@ -1,0 +1,74 @@
+//- The About page introduces the parody, describes the collection and credits the student project.
+//- Reuse the shared navigation, document settings and footer.
+extends layout
+
+//- Supply the About page for the layout’s main area.
+block content
+  //- Treat the page as a self-contained introduction to the project.
+  article.about-page
+    //- Group the large headline and tagline inside the yellow banner.
+    header.about-hero
+      //- Limit the banner text to the same width as the sections below it.
+      .about-container
+        //- Use one main heading even though the text spans two lines.
+        h1.about-title
+          //- Write the opening phrase as plain text.
+          | Own a piece
+          //- Force the second phrase onto a new line.
+          br
+          //- Finish the headline with the subject of the parody.
+          | of the U.S. History.
+        //- Introduce the premise beneath the main heading.
+        p.about-tagline Fake relics. Real political baggage.
+
+    //- Align the introduction, collection and credits within a shared column.
+    .about-container.about-content
+      //- Use the About heading below to label the introduction.
+      section.about-intro(aria-labelledby="about-intro-heading")
+        //- Group the written introduction separately from the stamp.
+        .about-story
+          //- Give this section its visible heading and reference ID.
+          h2#about-intro-heading.about-eyebrow About the Showroom
+
+          //- Introduce the fictional products in the larger lead paragraph.
+          p.about-lead History Showroom turns the objects behind America's most ridiculous political moments into fictional collectibles.
+
+          //- Give examples of ordinary objects that inspired the listings.
+          p The laptop. The birth certificate. The ordinary object that somehow got its own news cycle. Think souvenirs from the stories you couldn't escape.
+
+        //- Set the two parts of the decorative stamp together.
+        p.about-stamp
+          //- Place the smaller word on the first line of the stamp.
+          span National
+          //- Emphasize the second word of the stamp.
+          strong Distraction
+
+      //- Associate the collection section with its heading.
+      section.about-standards(aria-labelledby="about-standards-heading")
+        //- Introduce the description of the collection.
+        h2#about-standards-heading The Collection
+
+        //- Use a description list to pair each subject with its explanation.
+        dl.about-principles
+          //- Introduce the source of the product ideas.
+          dt The inspiration
+          //- Explain which headlines inspire the collection.
+          dd Political spectacles, public meltdowns, and headlines that refused to die.
+
+          //- Introduce the merchandise itself.
+          dt The merchandise
+          //- Explain that the collectibles and backstories are fictional.
+          dd Made-up collectibles with unnecessarily detailed backstories.
+
+          //- Introduce the reason a visitor might want a souvenir.
+          dt The appeal
+          //- Deliver the joke about buying a reminder of the news.
+          dd You had to hear about it. You might as well get a souvenir.
+
+      //- Group the student credit under its own labeled section.
+      section.about-team(aria-labelledby="about-team-heading")
+        //- Provide a heading for the project credit.
+        h2#about-team-heading Behind the Showroom
+
+        //- Identify the site as a student web development project.
+        p History Showroom was created as a student web development project.

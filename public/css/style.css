@@ -1,1798 +1,2048 @@
+/* Define the yellow that banners, badges and controls share. */
 :root{
-    --site-yellow: #eebf07;
-}
+    --site-yellow: #eebf07; /* Store the brand color once for reuse with var(). */
+} /* End :root. */
 
+/* Let the site header and page backgrounds reach the window edges. */
 body {
-  margin: 0;
-}
+  margin: 0; /* Remove the default outside space. */
+} /* End body. */
 
 /* Navbar */
-.site-navbar,
-.site-navbar * {
-  box-sizing: border-box;
-}
+/* Keep the navigation bar and everything inside it within their assigned widths. */
+.site-navbar, /* Apply to the navigation bar itself. */
+.site-navbar * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Arrange the brand, links and controls in a horizontal bar with dark edges. */
 .site-navbar {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  width: 100%;
-  min-height: 98px;
-  padding: 22px 4%;
-  border-top: 2px solid #191919;
-  border-bottom: 2px solid #191919;
-  background: #f8f4e9;
-  color: #191919;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 32px; /* Separate neighboring items by 32px. */
+  width: 100%; /* Fill the available width. */
+  min-height: 98px; /* Reserve a height of at least 98px. */
+  padding: 22px 4%; /* Leave 22px inside the top and bottom, 4% at the sides. */
+  border-top: 2px solid #191919; /* Add a 2px dark line along the top edge. */
+  border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+  background: #f8f4e9; /* Use cream for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+  font-size: 14px; /* Set the text size to 14px. */
+  font-weight: 700; /* Use bold text. */
+} /* End .site-navbar. */
 
+/* Give navigation links the same color as the bar and keep each label on one line. */
 .site-navbar a {
-  color: inherit;
-  text-decoration: none;
-  white-space: nowrap;
-}
+  color: inherit; /* Use the text color of the parent. */
+  text-decoration: none; /* Remove the standard link underline. */
+  white-space: nowrap; /* Keep this text on a single line. */
+} /* End .site-navbar a. */
 
+/* Pair the logo with the two-line site name and keep them together. */
 .site-navbar .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 12px; /* Separate neighboring items by 12px. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .brand. */
 
+/* Fit the entire logo inside its square without cropping it. */
 .site-navbar .logo {
-  display: block;
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
+  display: block; /* Give this element its own line. */
+  width: 50px; /* Set the width to 50px. */
+  height: 50px; /* Set the height to 50px. */
+  object-fit: contain; /* Fit the whole picture inside the box without distorting it. */
+} /* End .site-navbar .logo. */
 
+/* Stack the two words tightly to form the wordmark. */
 .site-navbar .site-name {
-  display: flex;
-  flex-direction: column;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-}
+  display: flex; /* Use a flexible layout for the children. */
+  flex-direction: column; /* Stack the children vertically in their original order. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: 24px; /* Set the text size to 24px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 0.95; /* Set line height to 0.95 times the font size. */
+  letter-spacing: -1px; /* Tighten the space between letters by 1px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .site-navbar .site-name. */
 
+/* Separate the three page links while keeping them together as a group. */
 .site-navbar .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-shrink: 0;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 28px; /* Separate neighboring items by 28px. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .nav-links. */
 
+/* Align each label with its optional arrow. */
 .site-navbar .nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
+  display: inline-flex; /* Keep the group inline and use flex alignment inside. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 4px; /* Separate neighboring items by 4px. */
+} /* End .site-navbar .nav-link. */
 
+/* Underline a page link when the pointer moves over it. */
 .site-navbar .nav-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+  text-decoration: underline; /* Underline the link to make it stand out. */
+  text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
+} /* End .site-navbar .nav-link:hover. */
 
+/* Push search, profile and cart controls to the right of the navigation bar. */
 .site-navbar .nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 32px; /* Separate neighboring items by 32px. */
+  margin-left: auto; /* Use spare room on the left to push the group right. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .nav-actions. */
 
+/* Make the search box and its button look like a single input. */
 .site-navbar .nav-search {
-  display: flex;
-  align-items: center;
-  width: 270px;
-  height: 42px;
-  margin: 0;
-  border: 2px solid #191919;
-  background: #fffdf7;
-  flex-shrink: 0;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  width: 270px; /* Set the width to 270px. */
+  height: 42px; /* Set the height to 42px. */
+  margin: 0; /* Remove the default outside space. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #fffdf7; /* Use warm white for the background. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .nav-search. */
 
+/* Let the editable part use the space left over by the search button. */
 .site-navbar .search-field {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font: 400 13px Arial, Helvetica, sans-serif;
-  text-align: left;
-  appearance: none;
-}
+  flex: 1; /* Grow to take the remaining space in the flex container. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  height: 100%; /* Fill the parent’s height. */
+  padding: 0 10px; /* Leave 10px inside the sides only. */
+  border: 0; /* Clear the default border. */
+  border-radius: 0; /* Keep square corners. */
+  background: transparent; /* Let the background underneath show through. */
+  color: inherit; /* Use the text color of the parent. */
+  font: 400 13px Arial, Helvetica, sans-serif; /* Use 13px regular Arial with fallback fonts. */
+  text-align: left; /* Align the text to the left. */
+  appearance: none; /* Remove the browser’s default input decoration. */
+} /* End .site-navbar .search-field. */
 
+/* Keep the search hint legible even in browsers that normally fade it. */
 .site-navbar .search-field::placeholder {
-  color: #666;
-  opacity: 1;
-}
+  color: #666; /* Use medium gray for the text. */
+  opacity: 1; /* Keep the element fully visible. */
+} /* End .site-navbar .search-field::placeholder. */
 
+/* Reserve a fixed spot for the magnifying glass and center it inside the button. */
 .site-navbar .search-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 40px;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
+  display: inline-flex; /* Keep the group inline and use flex alignment inside. */
+  align-items: center; /* Align the children vertically in the row. */
+  justify-content: center; /* Center the group along the row. */
+  flex: 0 0 40px; /* Reserve exactly 40px without growing or shrinking. */
+  height: 100%; /* Fill the parent’s height. */
+  padding: 0; /* Remove the default inside space. */
+  border: 0; /* Clear the default border. */
+  background: transparent; /* Let the background underneath show through. */
+  color: inherit; /* Use the text color of the parent. */
+  cursor: pointer; /* Show a pointing hand when the pointer is over the control. */
+} /* End .site-navbar .search-button. */
 
+/* Give the account and cart links enough room for both the icon and the count. */
 .site-navbar .icon-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 32px;
-  min-height: 42px;
-  flex-shrink: 0;
-}
+  display: inline-flex; /* Keep the group inline and use flex alignment inside. */
+  align-items: center; /* Align the children vertically in the row. */
+  justify-content: center; /* Center the group along the row. */
+  gap: 8px; /* Separate neighboring items by 8px. */
+  min-width: 32px; /* Reserve a width of at least 32px. */
+  min-height: 42px; /* Reserve a height of at least 42px. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .icon-link. */
 
+/* Keep the line icons square when the navigation bar gets crowded. */
 .site-navbar .icon {
-  display: block;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-}
+  display: block; /* Give this element its own line. */
+  width: 24px; /* Set the width to 24px. */
+  height: 24px; /* Set the height to 24px. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .icon. */
 
+/* Put the cart count in a circular yellow badge. */
 .site-navbar .cart-count {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  background: var(--site-yellow);
-  font-size: 12px;
-  line-height: 1;
-}
+  display: inline-grid; /* Keep the grid inline so it can sit beside an icon. */
+  place-items: center; /* Center grid contents horizontally and vertically. */
+  width: 26px; /* Set the width to 26px. */
+  height: 26px; /* Set the height to 26px. */
+  border: 2px solid currentColor; /* Outline the badge in its text color. */
+  border-radius: 50%; /* Round the square into a circle. */
+  background: var(--site-yellow); /* Use the shared site yellow for the background. */
+  font-size: 12px; /* Set the text size to 12px. */
+  line-height: 1; /* Make each text line as tall as the font size. */
+} /* End .site-navbar .cart-count. */
 
+/* Show which navigation control has keyboard focus. */
 .site-navbar :focus-visible {
-  outline: 2px solid #191919;
-  outline-offset: 4px;
-}
+  outline: 2px solid #191919; /* Draw a 2px focus ring without shifting the layout. */
+  outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End .site-navbar :focus-visible. */
 
-@media (max-width: 1024px) {
+/* Let the navigation rearrange itself when the desktop row gets crowded. */
+@media (max-width: 1024px) { /* Use these rules at 1024px or below. */
+  /* Allow controls to move to a second row. */
   .site-navbar {
-    flex-wrap: wrap;
-    gap: 20px 28px;
-    padding: 18px 4%;
-  }
+    flex-wrap: wrap; /* Let items continue on another row when needed. */
+    gap: 20px 28px; /* Leave 20px between rows and 28px between columns. */
+    padding: 18px 4%; /* Leave 18px inside the top and bottom, 4% at the sides. */
+  } /* End .site-navbar. */
 
+  /* Give the controls their own full-width line. */
   .site-navbar .nav-actions {
-    width: 100%;
-    margin-left: 0;
-    gap: 16px;
-  }
+    width: 100%; /* Fill the available width. */
+    margin-left: 0; /* Remove outer space along the left edge. */
+    gap: 16px; /* Separate neighboring items by 16px. */
+  } /* End .site-navbar .nav-actions. */
 
+  /* Let the search form share that line with the icons. */
   .site-navbar .nav-search {
-    flex: 1;
-    width: auto;
-    min-width: 0;
-  }
-}
+    flex: 1; /* Grow to take the remaining space in the flex container. */
+    width: auto; /* Let the flex layout determine the width. */
+    min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  } /* End .site-navbar .nav-search. */
+} /* End the 1024px screen rules. */
 
-
-/* home page */
-/* home page */
+/* Home page */
+/* Center the Washington banner over the textured yellow background. */
 .home-graphic {
-  display: flex;
-  justify-content: center;
-  background-color: var(--site-yellow);
-  background-image: url("/images/pulp-grain.svg");
-}
+  display: flex; /* Arrange children in a flexible row. */
+  justify-content: center; /* Center the group along the row. */
+  background-color: var(--site-yellow); /* Use the shared site yellow for the background. */
+  background-image: url("/images/pulp-grain.svg"); /* Overlay the original paper texture on the base color. */
+} /* End .home-graphic. */
 
+/* Show the home illustration at its intended size while allowing it to shrink. */
 .home-graphic img {
-  width: 400px;
-  height: auto;
-  max-width: 100%;
-}
+  width: 400px; /* Set the width to 400px. */
+  height: auto; /* Preserve the image proportions as the width changes. */
+  max-width: 100%; /* Stay within the parent’s width. */
+} /* End .home-graphic img. */
 
 /* Featured products */
-.featured-section,
-.featured-section * {
-  box-sizing: border-box;
-}
+/* Count borders and padding inside the widths assigned to the featured area and its contents. */
+.featured-section, /* Apply to the featured product section. */
+.featured-section * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Give featured products a cream background and space below the banner. */
 .featured-section {
-  padding: 32px 4% 48px;
-  background: #f8f4e9;
-  color: #191919;
-  font-family: Arial, Helvetica, sans-serif;
-}
+  padding: 32px 4% 48px; /* Pad the top by 32px, sides by 4% and bottom by 48px. */
+  background: #f8f4e9; /* Use cream for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+} /* End .featured-section. */
 
+/* Align the heading and shop link along their lower edges. */
 .featured-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-bottom: 26px;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: flex-end; /* Line up the lower edges of the items. */
+  justify-content: space-between; /* Push the first and last items to opposite edges. */
+  gap: 16px 24px; /* Leave 16px between rows and 24px between columns. */
+  margin-bottom: 26px; /* Leave 26px of outer space along the bottom edge. */
+} /* End .featured-header. */
 
+/* Emphasize the featured heading with heavy, tightly spaced lettering. */
 .featured-header h1 {
-  margin: 0;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-}
+  margin: 0; /* Remove the default outside space. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: clamp(26px, 3vw, 36px); /* Scale type with the window from 26px to 36px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.05; /* Set line height to 1.05 times the font size. */
+  letter-spacing: -1px; /* Tighten the space between letters by 1px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .featured-header h1. */
 
+/* Keep the full-catalog link readable alongside the heading. */
 .featured-view-all {
-  flex-shrink: 0;
-  padding-bottom: 3px;
-  color: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+  padding-bottom: 3px; /* Leave 3px of inner space along the bottom edge. */
+  color: inherit; /* Use the text color of the parent. */
+  font-size: 14px; /* Set the text size to 14px. */
+  font-weight: 700; /* Use bold text. */
+  text-decoration: underline; /* Underline the link to make it stand out. */
+  text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
+} /* End .featured-view-all. */
 
+/* Divide the featured shelf into three equally wide columns. */
 .featured-items {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 26px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* Split the available width into three equal columns. */
+  align-items: stretch; /* Stretch cards to the same height within each row. */
+  gap: 26px; /* Separate neighboring items by 26px. */
+} /* End .featured-items. */
 
+/* Stack each card’s image and information inside an outlined panel. */
 .product-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 2px solid #191919;
-  background: #f8f4e9;
-  box-shadow: 5px 5px 0 #191919;
-}
+  display: flex; /* Use a flexible layout for the children. */
+  flex-direction: column; /* Stack the children vertically in their original order. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #f8f4e9; /* Use cream for the background. */
+  box-shadow: 5px 5px 0 #191919; /* Offset a sharp dark shadow 5px down and right. */
+} /* End .product-card. */
 
+/* Reserve a square for the image and keep its badge positioned within that square. */
 .product-card-media {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border-bottom: 2px solid #191919;
-  background: #ece6d9;
-}
+  position: relative; /* Make this box the reference for its positioned children. */
+  display: grid; /* Use a grid to arrange the children. */
+  place-items: center; /* Center grid contents horizontally and vertically. */
+  width: 100%; /* Fill the available width. */
+  aspect-ratio: 1 / 1; /* Keep the picture area as tall as it is wide. */
+  overflow: hidden; /* Clip anything that extends beyond the box. */
+  border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+  background: #ece6d9; /* Use light beige for the background. */
+} /* End .product-card-media. */
 
+/* Fill the square with a proportional crop of the product illustration. */
 .product-card-image {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  position: absolute; /* Position this element within its nearest positioned ancestor. */
+  inset: 0; /* Position the image against the edges of the frame. */
+  display: block; /* Give this element its own line. */
+  width: 100%; /* Fill the available width. */
+  height: 100%; /* Fill the parent’s height. */
+  object-fit: cover; /* Preserve proportions and crop the edges to fill the box. */
+} /* End .product-card-image. */
 
+/* Center a readable message when a picture is unavailable. */
 .product-card-placeholder {
-  padding: 24px;
-  color: #625b50;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-}
+  padding: 24px; /* Leave 24px inside every edge. */
+  color: #625b50; /* Use gray-brown for the text. */
+  font-size: 14px; /* Set the text size to 14px. */
+  font-weight: 700; /* Use bold text. */
+  line-height: 1.4; /* Set line height to 1.4 times the font size. */
+  text-align: center; /* Center the text within the available width. */
+} /* End .product-card-placeholder. */
 
+/* Pin the tilted badge to the upper left corner of the picture. */
 .product-card-badge {
-  position: absolute;
-  z-index: 1;
-  top: 12px;
-  left: 12px;
-  max-width: calc(100% - 24px);
-  padding: 6px 8px;
-  border: 2px solid #191919;
-  background: var(--site-yellow);
-  color: #191919;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  transform: rotate(-3deg);
-}
+  position: absolute; /* Position this element within its nearest positioned ancestor. */
+  z-index: 1; /* Layer the badge above the product picture. */
+  top: 12px; /* Inset the badge by 12px from the top. */
+  left: 12px; /* Inset the badge by 12px from the left. */
+  max-width: calc(100% - 24px); /* Keep 12px clear at each side of the image. */
+  padding: 6px 8px; /* Leave 6px inside the top and bottom, 8px at the sides. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: var(--site-yellow); /* Use the shared site yellow for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font-size: 10px; /* Set the text size to 10px. */
+  font-weight: 800; /* Request extra-bold lettering. */
+  line-height: 1.2; /* Set line height to 1.2 times the font size. */
+  letter-spacing: 0.3px; /* Increase the space between letters by 0.3px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+  transform: rotate(-3deg); /* Tilt the element 3 degrees counterclockwise. */
+} /* End .product-card-badge. */
 
+/* Let the text area grow so neighboring cards can line up at the bottom. */
 .product-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 200px;
-  padding: 20px;
-}
+  display: flex; /* Use a flexible layout for the children. */
+  flex: 1; /* Grow to take the remaining space in the flex container. */
+  flex-direction: column; /* Stack the children vertically in their original order. */
+  min-height: 200px; /* Reserve a height of at least 200px. */
+  padding: 20px; /* Leave 20px inside every edge. */
+} /* End .product-card-body. */
 
+/* Set the category apart from the product name using small, spaced capitals. */
 .product-card-category {
-  margin: 0 0 8px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+  margin: 0 0 8px; /* Leave 8px below and clear the other margins. */
+  font-size: 10px; /* Set the text size to 10px. */
+  font-weight: 700; /* Use bold text. */
+  line-height: 1.2; /* Set line height to 1.2 times the font size. */
+  letter-spacing: 1px; /* Increase the space between letters by 1px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .product-card-category. */
 
+/* Make product names prominent and let long names wrap inside the card. */
 .product-card-title {
-  margin: 0;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(20px, 1.7vw, 24px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.6px;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
+  margin: 0; /* Remove the default outside space. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: clamp(20px, 1.7vw, 24px); /* Scale type with the window from 20px to 24px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.05; /* Set line height to 1.05 times the font size. */
+  letter-spacing: -0.6px; /* Tighten the space between letters by 0.6px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+  overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .product-card-title. */
 
+/* Separate the description from its title and leave room between lines. */
 .product-card-description {
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
+  margin: 12px 0 0; /* Leave 12px above and clear the other margins. */
+  font-size: 14px; /* Set the text size to 14px. */
+  line-height: 1.45; /* Set line height to 1.45 times the font size. */
+  overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .product-card-description. */
 
+/* Push the price and Add button to opposite ends of the card’s bottom row. */
 .product-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 24px;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  justify-content: space-between; /* Push the first and last items to opposite edges. */
+  gap: 16px; /* Separate neighboring items by 16px. */
+  margin-top: auto; /* Use spare height above the footer to anchor it at the bottom. */
+  padding-top: 24px; /* Leave 24px of inner space along the top edge. */
+} /* End .product-card-footer. */
 
+/* Keep the currency symbol and price on one line. */
 .product-card-price {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.1;
-  white-space: nowrap;
-}
+  margin: 0; /* Remove the default outside space. */
+  font-size: 24px; /* Set the text size to 24px. */
+  font-weight: 800; /* Request extra-bold lettering. */
+  line-height: 1.1; /* Set line height to 1.1 times the font size. */
+  white-space: nowrap; /* Keep this text on a single line. */
+} /* End .product-card-price. */
 
+/* Style the Add button as a compact pink rectangle with a hard shadow. */
 .product-card-add {
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 10px 14px;
-  border: 2px solid #191919;
-  border-radius: 0;
-  background: #ff71b6;
-  box-shadow: 3px 3px 0 #191919;
-  color: #191919;
-  font: 800 12px Arial, Helvetica, sans-serif;
-  text-transform: uppercase;
-}
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+  min-height: 40px; /* Reserve a height of at least 40px. */
+  padding: 10px 14px; /* Leave 10px inside the top and bottom, 14px at the sides. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #ff71b6; /* Use pink for the background. */
+  box-shadow: 3px 3px 0 #191919; /* Offset a sharp dark shadow 3px down and right. */
+  color: #191919; /* Use near-black for the text. */
+  font: 800 12px Arial, Helvetica, sans-serif; /* Use 12px extra-bold Arial with fallback fonts. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .product-card-add. */
 
+/* Keep the disabled button visible and signal that it cannot be clicked. */
 .product-card-add:disabled {
-  opacity: 1;
-  color: #191919;
-  cursor: not-allowed;
-}
+  opacity: 1; /* Keep the element fully visible. */
+  color: #191919; /* Use near-black for the text. */
+  cursor: not-allowed; /* Show the unavailable cursor over the disabled control. */
+} /* End .product-card-add:disabled. */
 
-.featured-section a:focus-visible,
-.product-card-add:focus-visible {
-  outline: 3px solid #191919;
-  outline-offset: 4px;
-}
+/* Draw a keyboard focus ring on featured links and focusable Add controls. */
+.featured-section a:focus-visible, /* Include keyboard focus on links. */
+.product-card-add:focus-visible { /* Apply the declarations below to all these selectors. */
+  outline: 3px solid #191919; /* Draw a 3px focus ring without shifting the layout. */
+  outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End this shared rule. */
 
+/* Span the entire featured grid when there are no products to show. */
 .featured-empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 32px 24px;
-  border: 2px solid #191919;
-  font-size: 16px;
-  line-height: 1.5;
-}
+  grid-column: 1 / -1; /* Span every column, from the first grid line to the last. */
+  margin: 0; /* Remove the default outside space. */
+  padding: 32px 24px; /* Leave 32px inside the top and bottom, 24px at the sides. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  font-size: 16px; /* Set the text size to 16px. */
+  line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .featured-empty. */
 
-@media (max-width: 1024px) {
+/* Reduce the featured layout when three cards no longer fit comfortably. */
+@media (max-width: 1024px) { /* Use these rules at 1024px or below. */
+  /* Use two equally sized product columns. */
   .featured-items {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Split the available width into two equal columns. */
+  } /* End .featured-items. */
+} /* End the 1024px screen rules. */
 
-@media (max-width: 640px) {
+/* Adapt the featured area to a phone-width screen. */
+@media (max-width: 640px) { /* Use these rules at 640px or below. */
+  /* Stack the catalog link under the heading and align both to the start. */
   .featured-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
+    flex-direction: column; /* Stack the children vertically in their original order. */
+    align-items: flex-start; /* Align children at the start of the cross axis. */
+    gap: 12px; /* Separate neighboring items by 12px. */
+  } /* End .featured-header. */
 
+  /* Leave room for one featured card per row. */
   .featured-items {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+    grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+  } /* End .featured-items. */
+} /* End the 640px screen rules. */
 
 /* Footer */
-.site-footer,
-.site-footer * {
-  box-sizing: border-box;
-}
+/* Keep footer padding and borders within each element’s dimensions. */
+.site-footer, /* Apply to the footer wrapper. */
+.site-footer * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Put the footer on a dark band separated from the page by a rule. */
 .site-footer {
-  padding: 24px 4%;
-  border-top: 2px solid #191919;
-  background: #161616;
-  color: #a59c9c;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-}
+  padding: 24px 4%; /* Leave 24px inside the top and bottom, 4% at the sides. */
+  border-top: 2px solid #191919; /* Add a 2px dark line along the top edge. */
+  background: #161616; /* Use charcoal for the background. */
+  color: #a59c9c; /* Use light gray for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+  font-size: 14px; /* Set the text size to 14px. */
+  line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .site-footer. */
 
+/* Place the brand and the links at opposite ends of the first footer row. */
 .site-footer .footer-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  justify-content: space-between; /* Push the first and last items to opposite edges. */
+  gap: 24px; /* Separate neighboring items by 24px. */
+} /* End .site-footer .footer-top. */
 
+/* Match the surrounding footer text and reserve underlines for interaction. */
 .site-footer a {
-  color: inherit;
-  text-decoration: none;
-}
+  color: inherit; /* Use the text color of the parent. */
+  text-decoration: none; /* Remove the standard link underline. */
+} /* End .site-footer a. */
 
+/* Give the site name a heavier typeface than the tagline. */
 .site-footer .footer-name {
-  display: inline-block;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.5px;
-  text-transform: uppercase;
-}
+  display: inline-block; /* Keep this element inline while allowing box spacing. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: 20px; /* Set the text size to 20px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.1; /* Set line height to 1.1 times the font size. */
+  letter-spacing: -0.5px; /* Tighten the space between letters by 0.5px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .site-footer .footer-name. */
 
+/* Distinguish the tagline with italics below the brand. */
 .site-footer .footer-tagline {
-  margin: 8px 0 0;
-  font-style: italic;
-}
+  margin: 8px 0 0; /* Leave 8px above and clear the other margins. */
+  font-style: italic; /* Set the slogan in italics. */
+} /* End .site-footer .footer-tagline. */
 
+/* Keep links in a row that can wrap when space runs out. */
 .site-footer .footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-  font-weight: 700;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  flex-wrap: wrap; /* Let items continue on another row when needed. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 24px; /* Separate neighboring items by 24px. */
+  font-weight: 700; /* Use bold text. */
+} /* End .site-footer .footer-links. */
 
+/* Mark the footer link under the pointer. */
 .site-footer a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+  text-decoration: underline; /* Underline the link to make it stand out. */
+  text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
+} /* End .site-footer a:hover. */
 
+/* Draw a ring around the footer link selected with the keyboard. */
 .site-footer a:focus-visible {
-  outline: 2px solid #191919;
-  outline-offset: 4px;
-}
+  outline: 2px solid #191919; /* Draw a 2px focus ring without shifting the layout. */
+  outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End .site-footer a:focus-visible. */
 
+/* Place the smaller copyright below the links and branding. */
 .site-footer .footer-copyright {
-  margin: 24px 0 0;
-  font-size: 12px;
-}
+  margin: 24px 0 0; /* Leave 24px above and clear the other margins. */
+  font-size: 12px; /* Set the text size to 12px. */
+} /* End .site-footer .footer-copyright. */
 
-@media (max-width: 640px) {
+/* Make the footer fit smaller screens. */
+@media (max-width: 640px) { /* Use these rules at 640px or below. */
+  /* Move the links below the brand and align both to the left. */
   .site-footer .footer-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-}
+    flex-direction: column; /* Stack the children vertically in their original order. */
+    align-items: flex-start; /* Align children at the start of the cross axis. */
+    gap: 20px; /* Separate neighboring items by 20px. */
+  } /* End .site-footer .footer-top. */
+} /* End the 640px screen rules. */
 
 /* Item catalog: reuses the shared product-card styles. */
-.catalog-graphic,
-.catalog-graphic *,
-.catalog-page,
-.catalog-page * {
-  box-sizing: border-box;
-}
+/* Include borders and padding in the widths of the catalog banner and product area. */
+.catalog-graphic, /* Include the catalog banner. */
+.catalog-graphic *, /* Include all elements inside this section. */
+.catalog-page, /* Include the main catalog area. */
+.catalog-page * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
-.catalog-graphic,
-.catalog-page {
-  color: #191919;
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Share the same typeface and text color across the catalog. */
+.catalog-graphic, /* Include the catalog banner. */
+.catalog-page { /* Apply the declarations below to all these selectors. */
+  color: #191919; /* Use near-black for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+} /* End this shared rule. */
 
+/* Center the shop artwork over the textured banner. */
 .catalog-graphic {
-  display: grid;
-  place-items: center;
-  min-height: 180px;
-  padding: 32px 4%;
-  background-color: var(--site-yellow);
-  background-image: url("/images/pulp-grain.svg");
-  border-bottom: 2px solid #191919;
-  text-align: center;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  place-items: center; /* Center grid contents horizontally and vertically. */
+  min-height: 180px; /* Reserve a height of at least 180px. */
+  padding: 32px 4%; /* Leave 32px inside the top and bottom, 4% at the sides. */
+  background-color: var(--site-yellow); /* Use the shared site yellow for the background. */
+  background-image: url("/images/pulp-grain.svg"); /* Overlay the original paper texture on the base color. */
+  border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+  text-align: center; /* Center the text within the available width. */
+} /* End .catalog-graphic. */
 
+/* Style any fallback text inside the banner. */
 .catalog-graphic p {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
+  margin: 0; /* Remove the default outside space. */
+  font-size: 20px; /* Set the text size to 20px. */
+  font-weight: 700; /* Use bold text. */
+} /* End .catalog-graphic p. */
 
+/* Set the catalog background and leave space around the product list. */
 .catalog-page {
-  padding: 32px 4% 48px;
-  background: #f8f4e9;
-}
+  padding: 32px 4% 48px; /* Pad the top by 32px, sides by 4% and bottom by 48px. */
+  background: #f8f4e9; /* Use cream for the background. */
+} /* End .catalog-page. */
 
+/* Align the catalog title with the full grid below it. */
 .catalog-title {
-  max-width: 1800px;
-  margin: 0 auto 24px;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-}
+  max-width: 1800px; /* Limit the width to 1800px. */
+  margin: 0 auto 24px; /* Center horizontally and leave 24px below. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: clamp(26px, 3vw, 36px); /* Scale type with the window from 26px to 36px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.1; /* Set line height to 1.1 times the font size. */
+  letter-spacing: -1px; /* Tighten the space between letters by 1px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .catalog-title. */
 
+/* Keep the filter panel at a fixed width and let products use the rest. */
 .catalog-layout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
-  max-width: 1800px;
-  margin: 0 auto;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  grid-template-columns: 220px minmax(0, 1fr); /* Reserve 220px for filters and give the rest to products. */
+  align-items: start; /* Align items to the top of their grid cells. */
+  gap: 24px; /* Separate neighboring items by 24px. */
+  max-width: 1800px; /* Limit the width to 1800px. */
+  margin: 0 auto; /* Center horizontally. */
+} /* End .catalog-layout. */
 
+/* Frame the filter options in a compact panel. */
 .catalog-filters {
-  min-width: 0;
-  padding: 20px 16px;
-  border: 2px solid #191919;
-}
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  padding: 20px 16px; /* Leave 20px inside the top and bottom, 16px at the sides. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+} /* End .catalog-filters. */
 
+/* Separate the filter heading from the first control. */
 .catalog-filters h2 {
-  margin: 0 0 20px;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 900;
-  line-height: 1.1;
-}
+  margin: 0 0 20px; /* Leave 20px below and clear the other margins. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: 20px; /* Set the text size to 20px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.1; /* Set line height to 1.1 times the font size. */
+} /* End .catalog-filters h2. */
 
+/* Place each group of controls on its own grid row. */
 .catalog-filter-form {
-  display: grid;
-  gap: 18px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  gap: 18px; /* Separate neighboring items by 18px. */
+} /* End .catalog-filter-form. */
 
+/* Stack each label with its control and clear the browser’s fieldset spacing. */
 .catalog-filter-group {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  gap: 8px; /* Separate neighboring items by 8px. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  margin: 0; /* Remove the default outside space. */
+  padding: 0; /* Remove the default inside space. */
+  border: 0; /* Clear the default border. */
+} /* End .catalog-filter-group. */
 
+/* Allow the price fieldset to use its own inner layout. */
 fieldset.catalog-filter-group {
-  display: block;
-}
+  display: block; /* Give this element its own line. */
+} /* End fieldset.catalog-filter-group. */
 
-.catalog-filter-group label,
+/* Give standalone labels and the shared price label the same emphasis. */
+.catalog-filter-group label, /* Style the label for each filter. */
+.catalog-filter-group legend { /* Apply the declarations below to all these selectors. */
+  font-size: 13px; /* Set the text size to 13px. */
+  font-weight: 700; /* Use bold text. */
+  line-height: 1.3; /* Set line height to 1.3 times the font size. */
+} /* End this shared rule. */
+
+/* Leave a small space between the price heading and the two inputs. */
 .catalog-filter-group legend {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-}
+  margin-bottom: 8px; /* Leave 8px of outer space along the bottom edge. */
+  padding: 0; /* Remove the default inside space. */
+} /* End .catalog-filter-group legend. */
 
-.catalog-filter-group legend {
-  margin-bottom: 8px;
-  padding: 0;
-}
+/* Make search, price and dropdown controls fill their available width. */
+.catalog-filter-form input, /* Size the text and number fields together. */
+.catalog-filter-form select { /* Apply the declarations below to all these selectors. */
+  width: 100%; /* Fill the available width. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  min-height: 40px; /* Reserve a height of at least 40px. */
+  padding: 8px; /* Leave 8px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #fffdf7; /* Use warm white for the background. */
+  color: inherit; /* Use the text color of the parent. */
+  font: inherit; /* Reuse the surrounding text style. */
+  font-size: 14px; /* Set the text size to 14px. */
+} /* End this shared rule. */
 
-.catalog-filter-form input,
-.catalog-filter-form select {
-  width: 100%;
-  min-width: 0;
-  min-height: 40px;
-  padding: 8px;
-  border: 2px solid #191919;
-  border-radius: 0;
-  background: #fffdf7;
-  color: inherit;
-  font: inherit;
-  font-size: 14px;
-}
-
+/* Put the two price limits in equal columns. */
 .catalog-price-range {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* Split the available width into two equal columns. */
+  gap: 8px; /* Separate neighboring items by 8px. */
+} /* End .catalog-price-range. */
 
+/* Stack each price label above its own numeric field. */
 .catalog-price-range > div {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  gap: 6px; /* Separate neighboring items by 6px. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .catalog-price-range > div. */
 
+/* Keep Apply and Reset together, allowing another line when space is tight. */
 .catalog-filter-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  flex-wrap: wrap; /* Let items continue on another row when needed. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 12px; /* Separate neighboring items by 12px. */
+} /* End .catalog-filter-actions. */
 
+/* Make the Apply control a yellow button with a square edge. */
 .catalog-apply {
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 2px solid #191919;
-  border-radius: 0;
-  background: var(--site-yellow);
-  color: inherit;
-  font: 700 14px Arial, Helvetica, sans-serif;
-}
+  min-height: 40px; /* Reserve a height of at least 40px. */
+  padding: 8px 14px; /* Leave 8px inside the top and bottom, 14px at the sides. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: var(--site-yellow); /* Use the shared site yellow for the background. */
+  color: inherit; /* Use the text color of the parent. */
+  font: 700 14px Arial, Helvetica, sans-serif; /* Use 14px bold Arial with fallback fonts. */
+} /* End .catalog-apply. */
 
+/* Fade the inactive filter button and indicate that input is unavailable. */
 .catalog-apply:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+  opacity: 0.6; /* Show the control at 60% opacity. */
+  cursor: not-allowed; /* Show the unavailable cursor over the disabled control. */
+} /* End .catalog-apply:disabled. */
 
+/* Keep Reset visually distinct as a text link. */
 .catalog-reset {
-  color: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
+  color: inherit; /* Use the text color of the parent. */
+  font-size: 14px; /* Set the text size to 14px. */
+  font-weight: 700; /* Use bold text. */
+  text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
+} /* End .catalog-reset. */
 
+/* Identify the focused filter for keyboard users. */
 .catalog-filter-form :focus-visible {
-  outline: 3px solid #191919;
-  outline-offset: 3px;
-}
+  outline: 3px solid #191919; /* Draw a 3px focus ring without shifting the layout. */
+  outline-offset: 3px; /* Leave 3px between the control and the focus ring. */
+} /* End .catalog-filter-form :focus-visible. */
 
+/* Allow results to shrink within the space beside the filters. */
 .catalog-results {
-  min-width: 0;
-}
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .catalog-results. */
 
+/* Create as many product columns as fit and share leftover width evenly. */
 .catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(240px, 100%), 1fr)
-  );
-  align-items: stretch;
-  gap: 24px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  grid-template-columns: repeat( /* Start a repeating column pattern for the product grid. */
+    auto-fill, /* Fit as many columns as the available width allows. */
+    minmax(min(240px, 100%), 1fr) /* Aim for at least 240px per column, shrink on narrow screens and share extra space. */
+  ); /* Finish the repeating column definition. */
+  align-items: stretch; /* Stretch cards to the same height within each row. */
+  gap: 24px; /* Separate neighboring items by 24px. */
+} /* End .catalog-grid. */
 
+/* Stretch the empty-state panel across all available result columns. */
 .catalog-empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 24px;
-  border: 2px solid #191919;
-  font-size: 16px;
-  line-height: 1.5;
-}
+  grid-column: 1 / -1; /* Span every column, from the first grid line to the last. */
+  margin: 0; /* Remove the default outside space. */
+  padding: 24px; /* Leave 24px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  font-size: 16px; /* Set the text size to 16px. */
+  line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .catalog-empty. */
 
-@media (max-width: 900px) {
+/* Move filters above the catalog on narrower screens. */
+@media (max-width: 900px) { /* Use these rules at 900px or below. */
+  /* Stack the filter panel and results in a single column. */
   .catalog-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+  } /* End .catalog-layout. */
 
+  /* Arrange filter groups in pairs to save vertical space. */
   .catalog-filter-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Split the available width into two equal columns. */
+  } /* End .catalog-filter-form. */
 
+  /* Let the action row span both filter columns. */
   .catalog-filter-actions {
-    grid-column: 1 / -1;
-  }
-}
+    grid-column: 1 / -1; /* Span every column, from the first grid line to the last. */
+  } /* End .catalog-filter-actions. */
+} /* End the 900px screen rules. */
 
-@media (max-width: 600px) {
+/* Adapt the filters to a narrow phone screen. */
+@media (max-width: 600px) { /* Use these rules at 600px or below. */
+  /* Stack the filter groups one per row. */
   .catalog-filter-form {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+    grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+  } /* End .catalog-filter-form. */
+} /* End the 600px screen rules. */
 
+/* Scale the catalog image down when the banner is narrower than the artwork. */
 .catalog-graphic img{
-  width: 500px;
-  height: auto;
-  max-width: 100%;
-}
+  width: 500px; /* Set the width to 500px. */
+  height: auto; /* Preserve the image proportions as the width changes. */
+  max-width: 100%; /* Stay within the parent’s width. */
+} /* End .catalog-graphic img. */
 
 /* FAQ page */
-.faq-page,
-.faq-page * {
-  box-sizing: border-box;
-}
+/* Keep padding and borders inside the FAQ layout measurements. */
+.faq-page, /* Include the FAQ page wrapper. */
+.faq-page * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Set the background and type for the questions and illustration. */
 .faq-page {
-  padding: 40px 4% 56px;
-  background: #f8f4e9;
-  color: #191919;
-  font-family: Arial, Helvetica, sans-serif;
-}
+  padding: 40px 4% 56px; /* Pad the top by 40px, sides by 4% and bottom by 56px. */
+  background: #f8f4e9; /* Use cream for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+} /* End .faq-page. */
 
+/* Give Lincoln a bounded column and leave the rest of the row for the answers. */
 .faq-layout {
-  display: grid;
-  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
-  align-items: start;
-  gap: 36px;
-  max-width: 1360px;
-  margin: 0 auto;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); /* Reserve 300–400px for the picture and the rest for questions. */
+  align-items: start; /* Align items to the top of their grid cells. */
+  gap: 36px; /* Separate neighboring items by 36px. */
+  max-width: 1360px; /* Limit the width to 1360px. */
+  margin: 0 auto; /* Center horizontally. */
+} /* End .faq-layout. */
 
+/* Frame the support illustration with a textured yellow panel. */
 .faq-graphic {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 18px;
-  border: 2px solid #191919;
-  background-color: var(--site-yellow);
-  background-image: url("/images/pulp-grain.svg");
-  box-shadow: 6px 6px 0 #191919;
-}
+  width: 100%; /* Fill the available width. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  margin: 0; /* Remove the default outside space. */
+  padding: 18px; /* Leave 18px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background-color: var(--site-yellow); /* Use the shared site yellow for the background. */
+  background-image: url("/images/pulp-grain.svg"); /* Overlay the original paper texture on the base color. */
+  box-shadow: 6px 6px 0 #191919; /* Offset a sharp dark shadow 6px down and right. */
+} /* End .faq-graphic. */
 
+/* Keep the full illustration visible at the width of its frame. */
 .faq-image {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-}
+  display: block; /* Give this element its own line. */
+  width: 100%; /* Fill the available width. */
+  max-width: 100%; /* Stay within the parent’s width. */
+  height: auto; /* Preserve the image proportions as the width changes. */
+  object-fit: contain; /* Fit the whole picture inside the box without distorting it. */
+} /* End .faq-image. */
 
+/* Let the question column narrow without forcing the grid wider. */
 .faq-content {
-  min-width: 0;
-}
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .faq-content. */
 
+/* Separate the FAQ heading from the first question. */
 .faq-header {
-  margin-bottom: 24px;
-}
+  margin-bottom: 24px; /* Leave 24px of outer space along the bottom edge. */
+} /* End .faq-header. */
 
+/* Set the main question heading in responsive capitals. */
 .faq-header h1 {
-  margin: 0;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-}
+  margin: 0; /* Remove the default outside space. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: clamp(28px, 3vw, 40px); /* Scale type with the window from 28px to 40px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.05; /* Set line height to 1.05 times the font size. */
+  letter-spacing: -1px; /* Tighten the space between letters by 1px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .faq-header h1. */
 
+/* Limit the length of any introduction beneath the title. */
 .faq-header p {
-  max-width: 64ch;
-  margin: 14px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
-}
+  max-width: 64ch; /* Limit line length to roughly the width of 64 digits. */
+  margin: 14px 0 0; /* Leave 14px above and clear the other margins. */
+  font-size: 16px; /* Set the text size to 16px. */
+  line-height: 1.55; /* Set line height to 1.55 times the font size. */
+} /* End .faq-header p. */
 
+/* Keep a consistent vertical gap between question panels. */
 .faq-list {
-  display: grid;
-  gap: 14px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  gap: 14px; /* Separate neighboring items by 14px. */
+} /* End .faq-list. */
 
+/* Enclose each question and its answer in one panel. */
 .faq-item {
-  border: 2px solid #191919;
-  background: #fffdf7;
-}
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #fffdf7; /* Use warm white for the background. */
+} /* End .faq-item. */
 
+/* Make the entire summary a large target with the toggle at the far edge. */
 .faq-question {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-  padding: 18px 20px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.35;
-  list-style: none;
-  cursor: pointer;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  justify-content: space-between; /* Push the first and last items to opposite edges. */
+  gap: 16px; /* Separate neighboring items by 16px. */
+  min-height: 64px; /* Reserve a height of at least 64px. */
+  padding: 18px 20px; /* Leave 18px inside the top and bottom, 20px at the sides. */
+  font-size: 18px; /* Set the text size to 18px. */
+  font-weight: 700; /* Use bold text. */
+  line-height: 1.35; /* Set line height to 1.35 times the font size. */
+  list-style: none; /* Remove the browser’s default list marker. */
+  cursor: pointer; /* Show a pointing hand when the pointer is over the control. */
+} /* End .faq-question. */
 
+/* Remove the default marker so only the custom toggle appears. */
 .faq-question::marker {
-  content: "";
-}
+  content: ""; /* Suppress the standard disclosure symbol. */
+} /* End .faq-question::marker. */
 
+/* Hide the built-in disclosure triangle in browsers using this older marker. */
 .faq-question::-webkit-details-marker {
-  display: none;
-}
+  display: none; /* Hide this element and the space it would take. */
+} /* End .faq-question::-webkit-details-marker. */
 
+/* Allow a long question to wrap without pushing the toggle out. */
 .faq-question > span:first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .faq-question > span:first-child. */
 
+/* Set the initial hover shade. The later pink hover rule takes precedence. */
 .faq-question:hover {
-  background: #f2ead4;
-}
+  background: #f2ead4; /* Use pale tan for the background. */
+} /* End .faq-question:hover. */
 
+/* Give keyboard users a visible outline around the selected question. */
 .faq-question:focus-visible {
-  outline: 3px solid #191919;
-  outline-offset: 4px;
-}
+  outline: 3px solid #191919; /* Draw a 3px focus ring without shifting the layout. */
+  outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End .faq-question:focus-visible. */
 
+/* Reserve a square for the changeable plus or minus symbol. */
 .faq-toggle {
-  display: grid;
-  flex: 0 0 24px;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  flex: 0 0 24px; /* Reserve exactly 24px without growing or shrinking. */
+  place-items: center; /* Center grid contents horizontally and vertically. */
+  width: 24px; /* Set the width to 24px. */
+  height: 24px; /* Set the height to 24px. */
+  font-size: 26px; /* Set the text size to 26px. */
+  font-weight: 700; /* Use bold text. */
+  line-height: 1; /* Make each text line as tall as the font size. */
+} /* End .faq-toggle. */
 
+/* Show a plus sign when an answer is closed. */
 .faq-toggle::before {
-  content: "+";
-}
+  content: "+"; /* Draw a plus to indicate hidden content. */
+} /* End .faq-toggle::before. */
 
+/* Give expanded panels a shadow. The later shared rule sets the final offset. */
 .faq-item[open] {
-  box-shadow: 4px 4px 0 #191919;
-}
+  box-shadow: 4px 4px 0 #191919; /* Offset a sharp dark shadow 4px down and right. */
+} /* End .faq-item[open]. */
 
+/* Separate an open question from its answer. The later pink rule overrides this background. */
 .faq-item[open] .faq-question {
-  border-bottom: 2px solid #191919;
-  background: #fff0b3;
-}
+  border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+  background: #fff0b3; /* Use pale yellow for the background. */
+} /* End .faq-item[open] .faq-question. */
 
+/* Replace the plus with a minus while the answer is visible. */
 .faq-item[open] .faq-toggle::before {
-  content: "−";
-}
+  content: "−"; /* Draw a minus to indicate visible content. */
+} /* End .faq-item[open] .faq-toggle::before. */
 
+/* Give expanded text enough padding and line spacing to read comfortably. */
 .faq-answer {
-  padding: 16px 20px 20px;
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
+  padding: 16px 20px 20px; /* Pad the top by 16px, sides by 20px and bottom by 20px. */
+  font-size: 16px; /* Set the text size to 16px. */
+  line-height: 1.6; /* Set line height to 1.6 times the font size. */
+  overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .faq-answer. */
 
+/* Clear the browser’s paragraph margins inside each answer. */
 .faq-answer p {
-  margin: 0;
-}
+  margin: 0; /* Remove the default outside space. */
+} /* End .faq-answer p. */
 
+/* Separate consecutive paragraphs without adding space before the first. */
 .faq-answer p + p {
-  margin-top: 12px;
-}
+  margin-top: 12px; /* Leave 12px of outer space along the top edge. */
+} /* End .faq-answer p + p. */
 
-@media (max-width: 850px) {
+/* Simplify the FAQ layout on smaller screens. */
+@media (max-width: 850px) { /* Use these rules at 850px or below. */
+  /* Place the illustration above the questions. */
   .faq-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
+    grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+    gap: 32px; /* Separate neighboring items by 32px. */
+  } /* End .faq-layout. */
 
+  /* Center the illustration and limit its size in the one-column view. */
   .faq-graphic {
-    width: min(100%, 340px);
-    justify-self: center;
-  }
-}
+    width: min(100%, 340px); /* Fit the available width up to 340px. */
+    justify-self: center; /* Center this item horizontally within its grid cell. */
+  } /* End .faq-graphic. */
+} /* End the 850px screen rules. */
 
-.faq-item,
-.faq-item[open] {
-  box-shadow: 6px 6px 0 #070606;
-}
+/* Use the same final shadow for collapsed and expanded questions. */
+.faq-item, /* Include every question panel. */
+.faq-item[open] { /* Apply the declarations below to all these selectors. */
+  box-shadow: 6px 6px 0 #070606; /* Offset a sharp dark shadow 6px down and right. */
+} /* End this shared rule. */
 
-.faq-question,
-.faq-item[open] .faq-question {
-  background: #ff71b6;
-}
+/* Keep the question strip pink in both states. */
+.faq-question, /* Include every clickable question. */
+.faq-item[open] .faq-question { /* Apply the declarations below to all these selectors. */
+  background: #ff71b6; /* Use pink for the background. */
+} /* End this shared rule. */
 
 /* Slightly lighter pink when hovered */
-.faq-question:hover,
-.faq-item[open] .faq-question:hover {
-  background: #ff8bc3;
-}
-
+/* Lighten either question state while the pointer is over it. */
+.faq-question:hover, /* Apply on pointer hover. */
+.faq-item[open] .faq-question:hover { /* Apply the declarations below to all these selectors. */
+  background: #ff8bc3; /* Use lighter pink for the background. */
+} /* End this shared rule. */
 
 /* About page */
 
-.about-page,
-.about-page * {
-    box-sizing: border-box;
-}
+/* Keep padding and borders inside the specified dimensions throughout About. */
+.about-page, /* Include the About page wrapper. */
+.about-page * { /* Apply the declarations below to all these selectors. */
+    box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Use the shop’s cream background and dark writing for the About page. */
 .about-page {
-    background: #f8f4e9;
-    color: #191919;
-    font-family: Arial, Helvetica, sans-serif;
-}
+    background: #f8f4e9; /* Use cream for the background. */
+    color: #191919; /* Use near-black for the text. */
+    font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+} /* End .about-page. */
 
+/* Center the story within a readable maximum width. */
 .about-container {
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
+    width: 92%; /* Leave 8% of the parent width for the two side margins. */
+    max-width: 1200px; /* Limit the width to 1200px. */
+    margin: 0 auto; /* Center horizontally. */
+} /* End .about-container. */
 
 /* Large yellow heading section */
 
+/* Put the headline on a yellow textured band separated from the story. */
 .about-hero {
-    padding: clamp(40px, 6vw, 80px) 0;
-    border-bottom: 2px solid #191919;
-    background: var(--site-yellow);
-    background-image: url("/images/pulp-grain.svg");
-}
+    padding: clamp(40px, 6vw, 80px) 0; /* Scale the vertical padding from 40px to 80px with no side padding. */
+    border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+    background: var(--site-yellow); /* Use the shared site yellow for the background. */
+    background-image: url("/images/pulp-grain.svg"); /* Overlay the original paper texture on the base color. */
+} /* End .about-hero. */
 
+/* Scale the main headline with the window while keeping its two lines close. */
 .about-title {
-    margin: 0;
-    font-family: "Arial Black", Arial, sans-serif;
-    font-size: clamp(34px, 8vw, 104px);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-}
+    margin: 0; /* Remove the default outside space. */
+    font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+    font-size: clamp(34px, 8vw, 104px); /* Scale type with the window from 34px to 104px. */
+    font-weight: 900; /* Request the heaviest available weight. */
+    line-height: 0.95; /* Set line height to 0.95 times the font size. */
+    letter-spacing: -0.045em; /* Tighten the space between letters by 0.045em. */
+} /* End .about-title. */
 
+/* Leave a clear break between the headline and the tagline. */
 .about-tagline {
-    margin: 24px 0 0;
-    font-size: clamp(18px, 2vw, 28px);
-    font-weight: 700;
-    line-height: 1.3;
-}
+    margin: 24px 0 0; /* Leave 24px above and clear the other margins. */
+    font-size: clamp(18px, 2vw, 28px); /* Scale type with the window from 18px to 28px. */
+    font-weight: 700; /* Use bold text. */
+    line-height: 1.3; /* Set line height to 1.3 times the font size. */
+} /* End .about-tagline. */
 
 /* Main page spacing */
 
+/* Separate the introduction, collection and credits with consistent spacing. */
 .about-content {
-    display: grid;
-    gap: 56px;
-    padding: 56px 0 72px;
-}
+    display: grid; /* Use a grid to arrange the children. */
+    gap: 56px; /* Separate neighboring items by 56px. */
+    padding: 56px 0 72px; /* Add 56px above and 72px below with no side padding. */
+} /* End .about-content. */
 
 /* Introduction and stamp */
 
+/* Place the story and the stamp side by side with room between them. */
 .about-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 240px;
-    align-items: center;
-    gap: 48px;
-}
+    display: grid; /* Use a grid to arrange the children. */
+    grid-template-columns: minmax(0, 1fr) 240px; /* Give the stamp 240px and the story the remaining width. */
+    align-items: center; /* Center the items vertically in each grid row. */
+    gap: 48px; /* Separate neighboring items by 48px. */
+} /* End .about-intro. */
 
+/* Style the introduction label as a short line of spaced capitals. */
 .about-eyebrow {
-    margin: 0 0 16px;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.3;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
+    margin: 0 0 16px; /* Leave 16px below and clear the other margins. */
+    font-size: 14px; /* Set the text size to 14px. */
+    font-weight: 800; /* Request extra-bold lettering. */
+    line-height: 1.3; /* Set line height to 1.3 times the font size. */
+    letter-spacing: 0.12em; /* Increase the space between letters by 0.12em. */
+    text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .about-eyebrow. */
 
-.about-story p,
-.about-team p {
-    max-width: 64ch;
-    margin: 0 0 18px;
-    font-size: 18px;
-    line-height: 1.65;
-}
+/* Keep the story and credits to a comfortable reading width. */
+.about-story p, /* Include paragraphs in the story. */
+.about-team p { /* Apply the declarations below to all these selectors. */
+    max-width: 64ch; /* Limit line length to roughly the width of 64 digits. */
+    margin: 0 0 18px; /* Leave 18px below and clear the other margins. */
+    font-size: 18px; /* Set the text size to 18px. */
+    line-height: 1.65; /* Set line height to 1.65 times the font size. */
+} /* End this shared rule. */
 
+/* Make the opening statement larger than the explanatory paragraphs. */
 .about-story .about-lead {
-    font-size: clamp(24px, 2.5vw, 32px);
-    font-weight: 700;
-    line-height: 1.35;
-}
+    font-size: clamp(24px, 2.5vw, 32px); /* Scale type with the window from 24px to 32px. */
+    font-weight: 700; /* Use bold text. */
+    line-height: 1.35; /* Set line height to 1.35 times the font size. */
+} /* End .about-story .about-lead. */
 
-.about-story p:last-child,
-.about-team p:last-child {
-    margin-bottom: 0;
-}
+/* Remove the extra bottom space on the final paragraph of each section. */
+.about-story p:last-child, /* Include the final story paragraph. */
+.about-team p:last-child { /* Apply the declarations below to all these selectors. */
+    margin-bottom: 0; /* Remove outer space along the bottom edge. */
+} /* End this shared rule. */
 
 /* Decorative provenance stamp */
 
+/* Create a tilted red stamp using a double border and centered uppercase text. */
 .about-stamp {
-    justify-self: center;
-    width: 220px;
-    margin: 12px 0;
-    padding: 20px 12px;
-    border: 6px double #8d2424;
-    color: #8d2424;
-    text-align: center;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    transform: rotate(-7deg);
-}
+    justify-self: center; /* Center this item horizontally within its grid cell. */
+    width: 220px; /* Set the width to 220px. */
+    margin: 12px 0; /* Leave 12px outside the top and bottom only. */
+    padding: 20px 12px; /* Leave 20px inside the top and bottom, 12px at the sides. */
+    border: 6px double #8d2424; /* Draw two red lines like a rubber stamp impression. */
+    color: #8d2424; /* Use dark red for the text. */
+    text-align: center; /* Center the text within the available width. */
+    text-transform: uppercase; /* Show capitals without changing the source text. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+    transform: rotate(-7deg); /* Tilt the element 7 degrees counterclockwise. */
+} /* End .about-stamp. */
 
+/* Put the smaller word on its own line within the stamp. */
 .about-stamp span {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.1em;
-}
+    display: block; /* Give this element its own line. */
+    font-size: 12px; /* Set the text size to 12px. */
+    font-weight: 700; /* Use bold text. */
+    line-height: 1.2; /* Set line height to 1.2 times the font size. */
+    letter-spacing: 0.1em; /* Increase the space between letters by 0.1em. */
+} /* End .about-stamp span. */
 
+/* Emphasize the second word below the smaller one. */
 .about-stamp strong {
-    display: block;
-    margin-top: 8px;
-    font-family: "Arial Black", Arial, sans-serif;
-    font-size: 20px;
-    line-height: 1.1;
-}
+    display: block; /* Give this element its own line. */
+    margin-top: 8px; /* Leave 8px of outer space along the top edge. */
+    font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+    font-size: 20px; /* Set the text size to 20px. */
+    line-height: 1.1; /* Set line height to 1.1 times the font size. */
+} /* End .about-stamp strong. */
 
 /* Pink standards panel */
 
+/* Frame the collection explanation as a pink panel raised by a solid shadow. */
 .about-standards {
-    padding: clamp(24px, 4vw, 40px);
-    border: 2px solid #191919;
-    background: #ff71b6;
-    box-shadow: 8px 8px 0 #333333;
-}
+    padding: clamp(24px, 4vw, 40px); /* Scale the inner space with window width, within the given limits. */
+    border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+    background: #ff71b6; /* Use pink for the background. */
+    box-shadow: 8px 8px 0 #333333; /* Offset a sharp dark shadow 8px down and right. */
+} /* End .about-standards. */
 
-.about-standards h2,
-.about-team h2 {
-    margin: 0 0 24px;
-    font-family: "Arial Black", Arial, sans-serif;
-    font-size: clamp(24px, 3vw, 34px);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.5px;
-}
+/* Give the collection and team sections matching headings. */
+.about-standards h2, /* Include the collection heading. */
+.about-team h2 { /* Apply the declarations below to all these selectors. */
+    margin: 0 0 24px; /* Leave 24px below and clear the other margins. */
+    font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+    font-size: clamp(24px, 3vw, 34px); /* Scale type with the window from 24px to 34px. */
+    font-weight: 900; /* Request the heaviest available weight. */
+    line-height: 1.1; /* Set line height to 1.1 times the font size. */
+    letter-spacing: -0.5px; /* Tighten the space between letters by 0.5px. */
+} /* End this shared rule. */
 
+/* Line up the short terms with their longer explanations in two columns. */
 .about-principles {
-    display: grid;
-    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
-    gap: 18px 24px;
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.5;
-}
+    display: grid; /* Use a grid to arrange the children. */
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); /* Give terms 160–220px and explanations the remaining width. */
+    gap: 18px 24px; /* Leave 18px between rows and 24px between columns. */
+    margin: 0; /* Remove the default outside space. */
+    font-size: 17px; /* Set the text size to 17px. */
+    line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .about-principles. */
 
+/* Give each term more weight than its explanation. */
 .about-principles dt {
-    font-weight: 800;
-}
+    font-weight: 800; /* Request extra-bold lettering. */
+} /* End .about-principles dt. */
 
+/* Remove the default indentation from each explanation. */
 .about-principles dd {
-    margin: 0;
-}
+    margin: 0; /* Remove the default outside space. */
+} /* End .about-principles dd. */
 
 /* Optional group credits */
 
+/* Use a smaller, bold style for optional group credits. */
 .about-team .about-credits {
-    font-size: 14px;
-    font-weight: 700;
-}
+    font-size: 14px; /* Set the text size to 14px. */
+    font-weight: 700; /* Use bold text. */
+} /* End .about-team .about-credits. */
 
 /* Smaller screens */
 
-@media (max-width: 680px) {
+/* Rearrange the story for a phone or narrow window. */
+@media (max-width: 680px) { /* Use these rules at 680px or below. */
+    /* Tighten the vertical spacing around and between sections. */
     .about-content {
-        gap: 40px;
-        padding: 40px 0 48px;
-    }
+        gap: 40px; /* Separate neighboring items by 40px. */
+        padding: 40px 0 48px; /* Add 40px above and 48px below with no side padding. */
+    } /* End .about-content. */
 
+    /* Stack the introduction and stamp instead of sharing a row. */
     .about-intro {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-    }
+        grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+        gap: 24px; /* Separate neighboring items by 24px. */
+    } /* End .about-intro. */
 
+    /* Leave room for the tilted corners of the stamp on small screens. */
     .about-stamp {
-        width: min(220px, calc(100% - 32px));
-    }
+        width: min(220px, calc(100% - 32px)); /* Cap the stamp at 220px and leave 32px for its tilt. */
+    } /* End .about-stamp. */
 
+    /* Put each collection explanation below its term. */
     .about-principles {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px;
-    }
+        grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+        gap: 8px; /* Separate neighboring items by 8px. */
+    } /* End .about-principles. */
 
+    /* Separate a new term from the preceding explanation. */
     .about-principles dd + dt {
-        margin-top: 16px;
-    }
-}
-
+        margin-top: 16px; /* Leave 16px of outer space along the top edge. */
+    } /* End .about-principles dd + dt. */
+} /* End the 680px screen rules. */
 
 /* Profile page and account panels */
 
-.profile-page,
-.profile-page * {
-    box-sizing: border-box;
-}
+/* Keep all account controls and panels within their assigned sizes. */
+.profile-page, /* Include the main account wrapper. */
+.profile-page * { /* Apply the declarations below to all these selectors. */
+    box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Give the account page consistent spacing, text and background. */
 .profile-page {
-    padding: 40px 0 56px;
-    background: #f8f4e9;
-    color: #191919;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.5;
-}
+    padding: 40px 0 56px; /* Add 40px above and 56px below with no side padding. */
+    background: #f8f4e9; /* Use cream for the background. */
+    color: #191919; /* Use near-black for the text. */
+    font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+    line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .profile-page. */
 
 /* Main content and right sidebar */
 
+/* Define named areas for the profile and account menu within a centered frame. */
 .profile-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 26%);
-    grid-template-areas: "main sidebar";
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-    border: 2px solid #191919;
-    box-shadow: 8px 8px 0 #333333;
-}
+    display: grid; /* Use a grid to arrange the children. */
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 26%); /* Let the sidebar take 26% with a 200px minimum. */
+    grid-template-areas: "main sidebar"; /* Name the left area main and the right area sidebar. */
+    width: 92%; /* Leave 8% of the parent width for the two side margins. */
+    max-width: 1200px; /* Limit the width to 1200px. */
+    margin: 0 auto; /* Center horizontally. */
+    border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+    box-shadow: 8px 8px 0 #333333; /* Offset a sharp dark shadow 8px down and right. */
+} /* End .profile-shell. */
 
+/* Place the main panel in its named grid area and allow it to narrow. */
 .profile-main {
-    grid-area: main;
-    min-width: 0;
-}
+    grid-area: main; /* Put this panel in the area named main. */
+    min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .profile-main. */
 
-.profile-content,
-.profile-user-details,
-.profile-item-details {
-    min-width: 0;
-}
+/* Let long profile details wrap within the space available to them. */
+.profile-content, /* Let the main panel shrink. */
+.profile-user-details, /* Let the name and date shrink too. */
+.profile-item-details { /* Apply the declarations below to all these selectors. */
+    min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End this shared rule. */
 
 /* User image, username, and join date */
 
+/* Align the avatar with the name on a yellow account header. */
 .profile-identity {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: clamp(20px, 3vw, 32px);
-    border-bottom: 2px solid #191919;
-    background: var(--site-yellow);
-    background-image: url("/images/pulp-grain.svg");
-}
+    display: flex; /* Arrange children in a flexible row. */
+    align-items: center; /* Align the children vertically in the row. */
+    gap: 24px; /* Separate neighboring items by 24px. */
+    padding: clamp(20px, 3vw, 32px); /* Scale the inner space with window width, within the given limits. */
+    border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+    background: var(--site-yellow); /* Use the shared site yellow for the background. */
+    background-image: url("/images/pulp-grain.svg"); /* Overlay the original paper texture on the base color. */
+} /* End .profile-identity. */
 
+/* Crop the photo to a circle with a dark outline. */
 .profile-avatar {
-    display: block;
-    flex-shrink: 0;
-    width: 104px;
-    height: 104px;
-    border: 2px solid #191919;
-    border-radius: 50%;
-    background: #f8f4e9;
-    object-fit: cover;
-}
+    display: block; /* Give this element its own line. */
+    flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+    width: 104px; /* Set the width to 104px. */
+    height: 104px; /* Set the height to 104px. */
+    border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+    border-radius: 50%; /* Round the square into a circle. */
+    background: #f8f4e9; /* Use cream for the background. */
+    object-fit: cover; /* Preserve proportions and crop the edges to fill the box. */
+} /* End .profile-avatar. */
 
-.profile-eyebrow,
-.profile-sidebar-heading {
-    margin: 0 0 8px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
+/* Match the small account label with the menu heading. */
+.profile-eyebrow, /* Include the short label above the username. */
+.profile-sidebar-heading { /* Apply the declarations below to all these selectors. */
+    margin: 0 0 8px; /* Leave 8px below and clear the other margins. */
+    font-size: 12px; /* Set the text size to 12px. */
+    font-weight: 800; /* Request extra-bold lettering. */
+    letter-spacing: 0.1em; /* Increase the space between letters by 0.1em. */
+    text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End this shared rule. */
 
+/* Give the username room to scale and wrap if it is long. */
 .profile-name {
-    margin: 0 0 8px;
-    font-family: "Arial Black", Arial, sans-serif;
-    font-size: clamp(24px, 3vw, 38px);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-}
+    margin: 0 0 8px; /* Leave 8px below and clear the other margins. */
+    font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+    font-size: clamp(24px, 3vw, 38px); /* Scale type with the window from 24px to 38px. */
+    line-height: 1.1; /* Set line height to 1.1 times the font size. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .profile-name. */
 
+/* Set the join date in smaller type below the name. */
 .profile-joined {
-    margin: 0;
-    font-size: 14px;
-}
+    margin: 0; /* Remove the default outside space. */
+    font-size: 14px; /* Set the text size to 14px. */
+} /* End .profile-joined. */
 
 /* Content sections */
 
+/* Leave consistent space inside each profile section. */
 .profile-section {
-    padding: clamp(20px, 3vw, 32px);
-}
+    padding: clamp(20px, 3vw, 32px); /* Scale the inner space with window width, within the given limits. */
+} /* End .profile-section. */
 
+/* Add a dividing line only between adjacent sections. */
 .profile-section + .profile-section {
-    border-top: 2px solid #191919;
-}
+    border-top: 2px solid #191919; /* Add a 2px dark line along the top edge. */
+} /* End .profile-section + .profile-section. */
 
+/* Style the panel headings so long titles fit on small screens. */
 .profile-section h2 {
-    margin: 0 0 16px;
-    font-family: "Arial Black", Arial, sans-serif;
-    font-size: clamp(22px, 2.4vw, 28px);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-}
+    margin: 0 0 16px; /* Leave 16px below and clear the other margins. */
+    font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+    font-size: clamp(22px, 2.4vw, 28px); /* Scale type with the window from 22px to 28px. */
+    line-height: 1.2; /* Set line height to 1.2 times the font size. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .profile-section h2. */
 
-.profile-section-heading,
-.profile-order-heading,
-.profile-row-footer,
-.profile-subtotal,
-.profile-action-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 16px;
-}
+/* Align headings with dates, totals or actions and wrap them when needed. */
+.profile-section-heading, /* Arrange the heading beside its note. */
+.profile-order-heading, /* Arrange the order number beside its date. */
+.profile-row-footer, /* Arrange the status beside its total. */
+.profile-subtotal, /* Arrange the subtotal label beside the amount. */
+.profile-action-row { /* Apply the declarations below to all these selectors. */
+    display: flex; /* Arrange children in a flexible row. */
+    flex-wrap: wrap; /* Let items continue on another row when needed. */
+    align-items: baseline; /* Align the text baselines even when font sizes differ. */
+    justify-content: space-between; /* Push the first and last items to opposite edges. */
+    gap: 8px 16px; /* Leave 8px between rows and 16px between columns. */
+} /* End this shared rule. */
 
+/* Separate a section heading row from the list beneath it. */
 .profile-section-heading {
-    margin-bottom: 16px;
-}
+    margin-bottom: 16px; /* Leave 16px of outer space along the bottom edge. */
+} /* End .profile-section-heading. */
 
+/* Let the row control spacing instead of the heading itself. */
 .profile-section-heading h2 {
-    margin: 0;
-}
+    margin: 0; /* Remove the default outside space. */
+} /* End .profile-section-heading h2. */
 
 /* Order, cart, and saved-card lists */
 
+/* Remove standard list bullets and indentation from account records. */
 .profile-list {
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-}
+    margin: 0 0 20px; /* Leave 20px below and clear the other margins. */
+    padding: 0; /* Remove the default inside space. */
+    list-style: none; /* Remove the browser’s default list marker. */
+} /* End .profile-list. */
 
+/* Leave breathing room above and below each list entry. */
 .profile-list > li {
-    padding: 18px 0;
-}
+    padding: 18px 0; /* Leave 18px inside the top and bottom only. */
+} /* End .profile-list > li. */
 
+/* Align the first entry with the top of the list. */
 .profile-list > li:first-child {
-    padding-top: 0;
-}
+    padding-top: 0; /* Remove inner space along the top edge. */
+} /* End .profile-list > li:first-child. */
 
+/* Separate adjacent list entries with a fine line. */
 .profile-list > li + li {
-    border-top: 1px solid #b9b3a7;
-}
+    border-top: 1px solid #b9b3a7; /* Add a 1px light line along the top edge. */
+} /* End .profile-list > li + li. */
 
-.profile-order-title,
-.profile-item-name {
-    margin: 0 0 4px;
-    font-size: 17px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
+/* Give order numbers and product names the same bold heading. */
+.profile-order-title, /* Include the purchase number. */
+.profile-item-name { /* Apply the declarations below to all these selectors. */
+    margin: 0 0 4px; /* Leave 4px below and clear the other margins. */
+    font-size: 17px; /* Set the text size to 17px. */
+    font-weight: 800; /* Request extra-bold lettering. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End this shared rule. */
 
+/* Indent products listed inside an order and allow long names to wrap. */
 .profile-order-items {
-    margin: 10px 0;
-    padding-left: 20px;
-    overflow-wrap: anywhere;
-}
+    margin: 10px 0; /* Leave 10px outside the top and bottom only. */
+    padding-left: 20px; /* Leave 20px of inner space along the left edge. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .profile-order-items. */
 
+/* Separate status and total from the purchase details. */
 .profile-row-footer {
-    margin-top: 12px;
-}
+    margin-top: 12px; /* Leave 12px of outer space along the top edge. */
+} /* End .profile-row-footer. */
 
+/* Make the order status compact and bold. */
 .profile-status {
-    font-size: 13px;
-    font-weight: 700;
-}
+    font-size: 13px; /* Set the text size to 13px. */
+    font-weight: 700; /* Use bold text. */
+} /* End .profile-status. */
 
+/* Use equally wide digits to make prices easier to compare. */
 .profile-money {
-    font-size: 17px;
-    font-variant-numeric: tabular-nums;
-}
+    font-size: 17px; /* Set the text size to 17px. */
+    font-variant-numeric: tabular-nums; /* Give all digits the same width so amounts line up. */
+} /* End .profile-money. */
 
-.profile-status,
-.profile-money {
-    overflow-wrap: anywhere;
-}
+/* Keep long statuses and amounts inside their columns. */
+.profile-status, /* Include the order status. */
+.profile-money { /* Apply the declarations below to all these selectors. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End this shared rule. */
 
-.profile-cart-row,
-.profile-saved-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px 20px;
-}
+/* Put details in a flexible column and the amount or card ending beside them. */
+.profile-cart-row, /* Include each item in the cart preview. */
+.profile-saved-card { /* Apply the declarations below to all these selectors. */
+    display: grid; /* Use a grid to arrange the children. */
+    grid-template-columns: minmax(0, 1fr) auto; /* Size the second column to its contents and let details fill the rest. */
+    align-items: center; /* Center the items vertically in each grid row. */
+    gap: 12px 20px; /* Leave 12px between rows and 20px between columns. */
+} /* End this shared rule. */
 
+/* Draw a line above the subtotal and leave room before the cart link. */
 .profile-subtotal {
-    margin: 0 0 24px;
-    padding-top: 16px;
-    border-top: 2px solid #191919;
-}
+    margin: 0 0 24px; /* Leave 24px below and clear the other margins. */
+    padding-top: 16px; /* Leave 16px of inner space along the top edge. */
+    border-top: 2px solid #191919; /* Add a 2px dark line along the top edge. */
+} /* End .profile-subtotal. */
 
-.profile-empty,
-.profile-muted,
-.profile-meta,
-.profile-help {
-    color: #595449;
-    overflow-wrap: anywhere;
-}
+/* Use a quieter shade for helper text, empty states and secondary details. */
+.profile-empty, /* Include empty-list messages. */
+.profile-muted, /* Include secondary notices. */
+.profile-meta, /* Include dates, counts and other short details. */
+.profile-help { /* Apply the declarations below to all these selectors. */
+    color: #595449; /* Use muted brown for the text. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End this shared rule. */
 
-.profile-empty,
-.profile-muted {
-    margin: 0 0 20px;
-}
+/* Separate empty-state messages and notices from the controls below. */
+.profile-empty, /* Include empty-list messages. */
+.profile-muted { /* Apply the declarations below to all these selectors. */
+    margin: 0 0 20px; /* Leave 20px below and clear the other margins. */
+} /* End this shared rule. */
 
+/* Use compact text for counts, dates and short details. */
 .profile-meta {
-    margin: 0;
-    font-size: 14px;
-}
+    margin: 0; /* Remove the default outside space. */
+    font-size: 14px; /* Set the text size to 14px. */
+} /* End .profile-meta. */
 
+/* Keep card endings readable in the narrower column. */
 .profile-card-number {
-    margin: 0;
-    font-size: 15px;
-    overflow-wrap: anywhere;
-}
+    margin: 0; /* Remove the default outside space. */
+    font-size: 15px; /* Set the text size to 15px. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .profile-card-number. */
 
 /* Buttons */
 
+/* Give account links and buttons the same centered pink control style. */
 .profile-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 100%;
-    min-height: 44px;
-    padding: 10px 18px;
-    border: 2px solid #191919;
-    background: #ff71b6;
-    color: #191919;
-    box-shadow: 4px 4px 0 #333333;
-    font: inherit;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-}
+    display: inline-flex; /* Keep the group inline and use flex alignment inside. */
+    align-items: center; /* Align the children vertically in the row. */
+    justify-content: center; /* Center the group along the row. */
+    max-width: 100%; /* Stay within the parent’s width. */
+    min-height: 44px; /* Reserve a height of at least 44px. */
+    padding: 10px 18px; /* Leave 10px inside the top and bottom, 18px at the sides. */
+    border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+    background: #ff71b6; /* Use pink for the background. */
+    color: #191919; /* Use near-black for the text. */
+    box-shadow: 4px 4px 0 #333333; /* Offset a sharp dark shadow 4px down and right. */
+    font: inherit; /* Reuse the surrounding text style. */
+    font-weight: 700; /* Use bold text. */
+    text-align: center; /* Center the text within the available width. */
+    text-decoration: none; /* Remove the standard link underline. */
+    cursor: pointer; /* Show a pointing hand when the pointer is over the control. */
+} /* End .profile-button. */
 
+/* Lighten active controls when the pointer is over them. */
 .profile-button:not(:disabled):hover {
-    background: #ff8bc3;
-}
+    background: #ff8bc3; /* Use lighter pink for the background. */
+} /* End .profile-button:not(:disabled):hover. */
 
+/* Use gray and remove the shadow on unavailable account actions. */
 .profile-button:disabled {
-    background: #dedbd1;
-    color: #595449;
-    box-shadow: none;
-    cursor: not-allowed;
-}
+    background: #dedbd1; /* Use gray for the background. */
+    color: #595449; /* Use muted brown for the text. */
+    box-shadow: none; /* Flatten the inactive control by removing its shadow. */
+    cursor: not-allowed; /* Show the unavailable cursor over the disabled control. */
+} /* End .profile-button:disabled. */
 
 /* Account sidebar */
 
+/* Place account navigation in the side column and divide it from the content. */
 .profile-sidebar {
-    grid-area: sidebar;
-    min-width: 0;
-    padding: 28px 20px;
-    border-left: 2px solid #191919;
-    background: #fffdf7;
-}
+    grid-area: sidebar; /* Put this panel in the area named sidebar. */
+    min-width: 0; /* Allow this box to shrink below the width of its contents. */
+    padding: 28px 20px; /* Leave 28px inside the top and bottom, 20px at the sides. */
+    border-left: 2px solid #191919; /* Add a 2px dark line along the left edge. */
+    background: #fffdf7; /* Use warm white for the background. */
+} /* End .profile-sidebar. */
 
+/* Separate the account title from its menu links. */
 .profile-sidebar-heading {
-    margin-bottom: 20px;
-}
+    margin-bottom: 20px; /* Leave 20px of outer space along the bottom edge. */
+} /* End .profile-sidebar-heading. */
 
+/* Arrange account destinations in a vertical grid. */
 .profile-account-nav {
-    display: grid;
-    gap: 12px;
-}
+    display: grid; /* Use a grid to arrange the children. */
+    gap: 12px; /* Separate neighboring items by 12px. */
+} /* End .profile-account-nav. */
 
+/* Give each account link a padded target and reserve room for its border. */
 .profile-account-nav a {
-    display: block;
-    padding: 12px;
-    border: 2px solid transparent;
-    color: #191919;
-    font-weight: 700;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
+    display: block; /* Give this element its own line. */
+    padding: 12px; /* Leave 12px inside every edge. */
+    border: 2px solid transparent; /* Reserve border space so highlighting does not move the link. */
+    color: #191919; /* Use near-black for the text. */
+    font-weight: 700; /* Use bold text. */
+    text-decoration: none; /* Remove the standard link underline. */
+    overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .profile-account-nav a. */
 
-.profile-account-nav a:hover,
-.profile-account-nav a[aria-current="page"] {
-    border-color: #191919;
-    background: #ff71b6;
-}
+/* Highlight both the current section and the link under the pointer. */
+.profile-account-nav a:hover, /* Apply on pointer hover. */
+.profile-account-nav a[aria-current="page"] { /* Apply the declarations below to all these selectors. */
+    border-color: #191919; /* Make the reserved border visible in dark ink. */
+    background: #ff71b6; /* Use pink for the background. */
+} /* End this shared rule. */
 
+/* Set the link back to the account overview apart from the panel heading. */
 .profile-back {
-    display: inline-block;
-    margin-bottom: 24px;
-    color: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    text-underline-offset: 3px;
-}
+    display: inline-block; /* Keep this element inline while allowing box spacing. */
+    margin-bottom: 24px; /* Leave 24px of outer space along the bottom edge. */
+    color: inherit; /* Use the text color of the parent. */
+    font-size: 14px; /* Set the text size to 14px. */
+    font-weight: 700; /* Use bold text. */
+    text-underline-offset: 3px; /* Leave 3px between the text baseline and the underline. */
+} /* End .profile-back. */
 
 /* Settings fields */
 
+/* Align form controls at the start of separate rows. */
 .profile-form {
-    display: grid;
-    justify-items: start;
-    gap: 20px;
-}
+    display: grid; /* Use a grid to arrange the children. */
+    justify-items: start; /* Align grid children with the start of the row. */
+    gap: 20px; /* Separate neighboring items by 20px. */
+} /* End .profile-form. */
 
+/* Allow the field wrapper to fill its grid column without overflowing. */
 .profile-field {
-    width: 100%;
-    min-width: 0;
-}
+    width: 100%; /* Fill the available width. */
+    min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .profile-field. */
 
+/* Keep the bold field label on a line above its control. */
 .profile-field label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 700;
-}
+    display: block; /* Give this element its own line. */
+    margin-bottom: 6px; /* Leave 6px of outer space along the bottom edge. */
+    font-weight: 700; /* Use bold text. */
+} /* End .profile-field label. */
 
-.profile-field input,
-.profile-field select {
-    width: 100%;
-    min-width: 0;
-    padding: 12px;
-    border: 2px solid #191919;
-    border-radius: 0;
-    background: #fffdf7;
-    color: #191919;
-    font: inherit;
-}
+/* Match the size and appearance of account inputs and dropdowns. */
+.profile-field input, /* Include the username and image controls. */
+.profile-field select { /* Apply the declarations below to all these selectors. */
+    width: 100%; /* Fill the available width. */
+    min-width: 0; /* Allow this box to shrink below the width of its contents. */
+    padding: 12px; /* Leave 12px inside every edge. */
+    border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+    border-radius: 0; /* Keep square corners. */
+    background: #fffdf7; /* Use warm white for the background. */
+    color: #191919; /* Use near-black for the text. */
+    font: inherit; /* Reuse the surrounding text style. */
+} /* End this shared rule. */
 
+/* Style the file picker button separately from the selected file name. */
 .profile-field input::file-selector-button {
-    margin-right: 12px;
-    padding: 8px;
-    border: 1px solid #191919;
-    background: #eebf07;
-    color: #191919;
-    font: inherit;
-}
+    margin-right: 12px; /* Leave 12px of outer space along the right edge. */
+    padding: 8px; /* Leave 8px inside every edge. */
+    border: 1px solid #191919; /* Draw a solid 1px dark frame. */
+    background: #eebf07; /* Use yellow for the background. */
+    color: #191919; /* Use near-black for the text. */
+    font: inherit; /* Reuse the surrounding text style. */
+} /* End .profile-field input::file-selector-button. */
 
+/* Place small file-format instructions beneath the picker. */
 .profile-help {
-    display: block;
-    margin-top: 6px;
-    font-size: 13px;
-}
+    display: block; /* Give this element its own line. */
+    margin-top: 6px; /* Leave 6px of outer space along the top edge. */
+    font-size: 13px; /* Set the text size to 13px. */
+} /* End .profile-help. */
 
+/* Highlight a notice with a colored strip and space around the message. */
 .profile-notice {
-    margin: 0 0 24px;
-    padding: 12px 16px;
-    border-left: 4px solid #191919;
-    background: #f5e6b6;
-}
+    margin: 0 0 24px; /* Leave 24px below and clear the other margins. */
+    padding: 12px 16px; /* Leave 12px inside the top and bottom, 16px at the sides. */
+    border-left: 4px solid #191919; /* Add a 4px dark line along the left edge. */
+    background: #f5e6b6; /* Use pale yellow for the background. */
+} /* End .profile-notice. */
 
+/* Mark the profile control that has keyboard focus. */
 .profile-page :focus-visible {
-    outline: 3px solid #191919;
-    outline-offset: 4px;
-}
+    outline: 3px solid #191919; /* Draw a 3px focus ring without shifting the layout. */
+    outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End .profile-page :focus-visible. */
 
 /* Smaller screens */
 
-@media (max-width: 760px) {
+/* Rearrange the account controls to fit a narrow window. */
+@media (max-width: 760px) { /* Use these rules at 760px or below. */
+    /* Reduce the space above and below the account frame. */
     .profile-page {
-        padding: 24px 0 40px;
-    }
+        padding: 24px 0 40px; /* Add 24px above and 40px below with no side padding. */
+    } /* End .profile-page. */
 
+    /* Place the navigation above the main area without changing the HTML order. */
     .profile-shell {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "sidebar"
-            "main";
-    }
+        grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+        grid-template-areas: /* Reassign the named areas to two stacked rows. */
+            "sidebar" /* Place the account menu in the first row. */
+            "main"; /* Place the main account content in the second row. */
+    } /* End .profile-shell. */
 
+    /* Move the sidebar divider to the bottom of the menu. */
     .profile-sidebar {
-        padding: 20px;
-        border-left: 0;
-        border-bottom: 2px solid #191919;
-    }
+        padding: 20px; /* Leave 20px inside every edge. */
+        border-left: 0; /* Remove the left divider. */
+        border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+    } /* End .profile-sidebar. */
 
+    /* Tighten the gap under the account heading. */
     .profile-sidebar-heading {
-        margin-bottom: 12px;
-    }
+        margin-bottom: 12px; /* Leave 12px of outer space along the bottom edge. */
+    } /* End .profile-sidebar-heading. */
 
+    /* Present the four destinations in two equal columns. */
     .profile-account-nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-}
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Split the available width into two equal columns. */
+        gap: 8px; /* Separate neighboring items by 8px. */
+    } /* End .profile-account-nav. */
+} /* End the 760px screen rules. */
 
-@media (max-width: 480px) {
+/* Adapt identity and purchase details to a phone-sized screen. */
+@media (max-width: 480px) { /* Use these rules at 480px or below. */
+    /* Align the avatar with the top of the text and reduce their gap. */
     .profile-identity {
-        align-items: flex-start;
-        gap: 16px;
-    }
+        align-items: flex-start; /* Align children at the start of the cross axis. */
+        gap: 16px; /* Separate neighboring items by 16px. */
+    } /* End .profile-identity. */
 
+    /* Shrink the avatar while keeping its square proportions. */
     .profile-avatar {
-        width: 72px;
-        height: 72px;
-    }
+        width: 72px; /* Set the width to 72px. */
+        height: 72px; /* Set the height to 72px. */
+    } /* End .profile-avatar. */
 
-    .profile-cart-row,
-    .profile-saved-card {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px;
-    }
-}
+    /* Stack prices and card endings beneath their details. */
+    .profile-cart-row, /* Include each item in the cart preview. */
+    .profile-saved-card { /* Apply the declarations below to all these selectors. */
+        grid-template-columns: minmax(0, 1fr); /* Use one flexible column that can shrink to fit. */
+        gap: 8px; /* Separate neighboring items by 8px. */
+    } /* End this shared rule. */
+} /* End the 480px screen rules. */
 
-/*cart*/
+/* Cart page */
 
+/* Include edges and padding in cart and checkout dimensions. */
+.cart-page, /* Include the whole cart area. */
+.cart-page * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
-/* CART PAGE */
-
-.cart-page,
-.cart-page * {
-  box-sizing: border-box;
-}
-
+/* Keep the cart page tall enough to frame an empty cart. */
 .cart-page {
-  min-height: 65vh;
-  padding: 40px 4% 60px;
-  background: #f8f4e9;
-  color: #191919;
-  font-family: Arial, Helvetica, sans-serif;
-}
+  min-height: 65vh; /* Reserve at least 65% of the window height. */
+  padding: 40px 4% 60px; /* Pad the top by 40px, sides by 4% and bottom by 60px. */
+  background: #f8f4e9; /* Use cream for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+} /* End .cart-page. */
 
+/* Center the cart contents and cap their width. */
 .cart-container {
-  max-width: 1300px;
-  margin: 0 auto;
-}
+  max-width: 1300px; /* Limit the width to 1300px. */
+  margin: 0 auto; /* Center horizontally. */
+} /* End .cart-container. */
 
+/* Set the main cart heading above both columns. */
 .cart-heading {
-  margin: 0 0 28px;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(28px, 4vw, 42px);
-  text-transform: uppercase;
-}
+  margin: 0 0 28px; /* Leave 28px below and clear the other margins. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: clamp(28px, 4vw, 42px); /* Scale type with the window from 28px to 42px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .cart-heading. */
 
 /* Main two-column layout */
 
+/* Give the list the larger share of the row and keep the checkout panel usable. */
 .cart-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  align-items: start;
-  gap: 24px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); /* Split the row two to one while reserving at least 280px for checkout. */
+  align-items: start; /* Align items to the top of their grid cells. */
+  gap: 24px; /* Separate neighboring items by 24px. */
+} /* End .cart-layout. */
 
 /* Left column */
 
+/* Allow the item list to fit the available column. */
 .cart-items {
-  min-width: 0;
-}
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .cart-items. */
 
-.cart-items h2,
-.cart-checkout h2 {
-  margin: 0 0 20px;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 24px;
-  text-transform: uppercase;
-}
+/* Make the cart and checkout titles match across the two panels. */
+.cart-items h2, /* Include the Cart Items heading. */
+.cart-checkout h2 { /* Apply the declarations below to all these selectors. */
+  margin: 0 0 20px; /* Leave 20px below and clear the other margins. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: 24px; /* Set the text size to 24px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End this shared rule. */
 
 /* Individual cart rows */
 
+/* Place one product’s picture, details and price in a bordered row. */
 .cart-item {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 135px;
-  margin-bottom: 16px;
-  padding: 16px;
-  border: 2px solid #191919;
-  background: #fffdf7;
-  box-shadow: 5px 5px 0 #333333;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 20px; /* Separate neighboring items by 20px. */
+  min-height: 135px; /* Reserve a height of at least 135px. */
+  margin-bottom: 16px; /* Leave 16px of outer space along the bottom edge. */
+  padding: 16px; /* Leave 16px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #fffdf7; /* Use warm white for the background. */
+  box-shadow: 5px 5px 0 #333333; /* Offset a sharp dark shadow 5px down and right. */
+} /* End .cart-item. */
 
+/* Reserve a fixed square that can show a picture or fallback text. */
 .cart-item-image {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 100px;
-  height: 100px;
-  border: 2px solid #191919;
-  background: #ece6d9;
-  overflow: hidden;
-  font-size: 12px;
-  text-align: center;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  place-items: center; /* Center grid contents horizontally and vertically. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+  width: 100px; /* Set the width to 100px. */
+  height: 100px; /* Set the height to 100px. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #ece6d9; /* Use light beige for the background. */
+  overflow: hidden; /* Clip anything that extends beyond the box. */
+  font-size: 12px; /* Set the text size to 12px. */
+  text-align: center; /* Center the text within the available width. */
+} /* End .cart-item-image. */
 
+/* Crop the picture proportionally to fill the thumbnail. */
 .cart-item-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  width: 100%; /* Fill the available width. */
+  height: 100%; /* Fill the parent’s height. */
+  object-fit: cover; /* Preserve proportions and crop the edges to fill the box. */
+} /* End .cart-item-image img. */
 
+/* Give product details the space between image and price. */
 .cart-item-details {
-  flex: 1;
-  min-width: 0;
-}
+  flex: 1; /* Grow to take the remaining space in the flex container. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+} /* End .cart-item-details. */
 
+/* Emphasize the name while allowing long words to wrap. */
 .cart-item-details h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
+  margin: 0 0 8px; /* Leave 8px below and clear the other margins. */
+  font-size: 18px; /* Set the text size to 18px. */
+  font-weight: 800; /* Request extra-bold lettering. */
+  overflow-wrap: anywhere; /* Allow long words or numbers to break before they overflow. */
+} /* End .cart-item-details h3. */
 
+/* Keep description and quantity lines compact beneath the title. */
 .cart-item-details p {
-  margin: 6px 0;
-  font-size: 14px;
-  line-height: 1.4;
-}
+  margin: 6px 0; /* Leave 6px outside the top and bottom only. */
+  font-size: 14px; /* Set the text size to 14px. */
+  line-height: 1.4; /* Set line height to 1.4 times the font size. */
+} /* End .cart-item-details p. */
 
+/* Reserve room for a bold line total. */
 .cart-item-price {
-  flex-shrink: 0;
-  font-size: 20px;
-  font-weight: 800;
-}
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+  font-size: 20px; /* Set the text size to 20px. */
+  font-weight: 800; /* Request extra-bold lettering. */
+} /* End .cart-item-price. */
 
 /* Empty cart */
 
+/* Frame an empty cart message like a product row. */
 .cart-empty {
-  padding: 32px;
-  border: 2px solid #191919;
-  background: #fffdf7;
-  box-shadow: 5px 5px 0 #333333;
-}
+  padding: 32px; /* Leave 32px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #fffdf7; /* Use warm white for the background. */
+  box-shadow: 5px 5px 0 #333333; /* Offset a sharp dark shadow 5px down and right. */
+} /* End .cart-empty. */
 
+/* Separate the empty-cart heading from its explanation. */
 .cart-empty h3 {
-  margin: 0 0 12px;
-}
+  margin: 0 0 12px; /* Leave 12px below and clear the other margins. */
+} /* End .cart-empty h3. */
 
+/* Give the empty-cart explanation readable spacing. */
 .cart-empty p {
-  line-height: 1.5;
-}
+  line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .cart-empty p. */
 
+/* Place a visible shop link below the empty-cart message. */
 .cart-empty a {
-  display: inline-block;
-  margin-top: 12px;
-  color: #191919;
-  font-weight: 700;
-}
+  display: inline-block; /* Keep this element inline while allowing box spacing. */
+  margin-top: 12px; /* Leave 12px of outer space along the top edge. */
+  color: #191919; /* Use near-black for the text. */
+  font-weight: 700; /* Use bold text. */
+} /* End .cart-empty a. */
 
 /* Right checkout panel */
 
+/* Draw attention to the checkout summary with a yellow background and shadow. */
 .cart-checkout {
-  padding: 24px;
-  border: 2px solid #191919;
-  background: var(--site-yellow);
-  box-shadow: 6px 6px 0 #333333;
-}
+  padding: 24px; /* Leave 24px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: var(--site-yellow); /* Use the shared site yellow for the background. */
+  box-shadow: 6px 6px 0 #333333; /* Offset a sharp dark shadow 6px down and right. */
+} /* End .cart-checkout. */
 
+/* Separate the totals from the form with padding and a horizontal rule. */
 .checkout-summary {
-  padding-bottom: 20px;
-  margin-bottom: 24px;
-  border-bottom: 2px solid #191919;
-}
+  padding-bottom: 20px; /* Leave 20px of inner space along the bottom edge. */
+  margin-bottom: 24px; /* Leave 24px of outer space along the bottom edge. */
+  border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+} /* End .checkout-summary. */
 
+/* Leave a gap between the item count and the amount below. */
 .checkout-summary p {
-  margin: 0 0 12px;
-}
+  margin: 0 0 12px; /* Leave 12px below and clear the other margins. */
+} /* End .checkout-summary p. */
 
+/* Place the subtotal amount opposite its label. */
 .checkout-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 20px;
-  font-weight: 800;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  justify-content: space-between; /* Push the first and last items to opposite edges. */
+  gap: 12px; /* Separate neighboring items by 12px. */
+  font-size: 20px; /* Set the text size to 20px. */
+  font-weight: 800; /* Request extra-bold lettering. */
+} /* End .checkout-total. */
 
+/* Stack the planned checkout controls with consistent spacing. */
 .checkout-form {
-  display: grid;
-  gap: 18px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  gap: 18px; /* Separate neighboring items by 18px. */
+} /* End .checkout-form. */
 
+/* Pair each field with its label in a small grid. */
 .checkout-field {
-  display: grid;
-  gap: 8px;
-}
+  display: grid; /* Use a grid to arrange the children. */
+  gap: 8px; /* Separate neighboring items by 8px. */
+} /* End .checkout-field. */
 
+/* Make field labels bold and legible. */
 .checkout-field label {
-  font-size: 14px;
-  font-weight: 700;
-}
+  font-size: 14px; /* Set the text size to 14px. */
+  font-weight: 700; /* Use bold text. */
+} /* End .checkout-field label. */
 
-.checkout-field input,
-.checkout-field textarea {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border: 2px solid #191919;
-  border-radius: 0;
-  background: #fffdf7;
-  color: #191919;
-  font: inherit;
-}
+/* Give the checkout fields a shared rectangular shape and typeface. */
+.checkout-field input, /* Include the name and card fields. */
+.checkout-field textarea { /* Apply the declarations below to all these selectors. */
+  width: 100%; /* Fill the available width. */
+  min-width: 0; /* Allow this box to shrink below the width of its contents. */
+  padding: 12px; /* Leave 12px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #fffdf7; /* Use warm white for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font: inherit; /* Reuse the surrounding text style. */
+} /* End this shared rule. */
 
-.checkout-field input:disabled,
-.checkout-field textarea:disabled {
-  opacity: 0.75;
-}
+/* Fade unavailable fields while leaving their hints visible. */
+.checkout-field input:disabled, /* Include inactive inputs. */
+.checkout-field textarea:disabled { /* Apply the declarations below to all these selectors. */
+  opacity: 0.75; /* Show the control at 75% opacity. */
+} /* End this shared rule. */
 
+/* Place the agreement text beside its checkbox. */
 .checkout-terms {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-}
+  display: flex; /* Arrange children in a flexible row. */
+  align-items: center; /* Align the children vertically in the row. */
+  gap: 10px; /* Separate neighboring items by 10px. */
+  font-size: 14px; /* Set the text size to 14px. */
+} /* End .checkout-terms. */
 
+/* Use a square checkbox aligned with the text. */
 .checkout-terms input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-}
+  width: 18px; /* Set the width to 18px. */
+  height: 18px; /* Set the height to 18px. */
+  margin: 0; /* Remove the default outside space. */
+} /* End .checkout-terms input. */
 
+/* Give the Purchase button the width of the form and a pink background. */
 .checkout-button {
-  width: 100%;
-  padding: 14px;
-  border: 2px solid #191919;
-  border-radius: 0;
-  background: #ff71b6;
-  color: #191919;
-  box-shadow: 4px 4px 0 #333333;
-  font: 800 16px Arial, Helvetica, sans-serif;
-  text-transform: uppercase;
-}
+  width: 100%; /* Fill the available width. */
+  padding: 14px; /* Leave 14px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #ff71b6; /* Use pink for the background. */
+  color: #191919; /* Use near-black for the text. */
+  box-shadow: 4px 4px 0 #333333; /* Offset a sharp dark shadow 4px down and right. */
+  font: 800 16px Arial, Helvetica, sans-serif; /* Use 16px extra-bold Arial with fallback fonts. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .checkout-button. */
 
+/* Indicate that the purchase action is currently disabled. */
 .checkout-button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
+  opacity: 0.7; /* Show the control at 70% opacity. */
+  cursor: not-allowed; /* Show the unavailable cursor over the disabled control. */
+} /* End .checkout-button:disabled. */
 
+/* Set the checkout availability note below the button. */
 .checkout-notice {
-  margin: 24px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-}
+  margin: 24px 0 0; /* Leave 24px above and clear the other margins. */
+  font-size: 12px; /* Set the text size to 12px. */
+  line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .checkout-notice. */
 
 /* Responsive layout */
 
-@media (max-width: 800px) {
+/* Move checkout beneath the list when two columns become cramped. */
+@media (max-width: 800px) { /* Use these rules at 800px or below. */
+  /* Put both cart panels in a single column. */
   .cart-layout {
-    grid-template-columns: 1fr;
-  }
-}
+    grid-template-columns: 1fr; /* Let one column use the whole row. */
+  } /* End .cart-layout. */
+} /* End the 800px screen rules. */
 
-@media (max-width: 480px) {
+/* Make individual rows fit smaller phones. */
+@media (max-width: 480px) { /* Use these rules at 480px or below. */
+  /* Allow the row’s contents to move onto a second line. */
   .cart-item {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+    flex-wrap: wrap; /* Let items continue on another row when needed. */
+    gap: 12px; /* Separate neighboring items by 12px. */
+  } /* End .cart-item. */
 
+  /* Reduce the thumbnail size to leave room for the product details. */
   .cart-item-image {
-    width: 80px;
-    height: 80px;
-  }
+    width: 80px; /* Set the width to 80px. */
+    height: 80px; /* Set the height to 80px. */
+  } /* End .cart-item-image. */
 
+  /* Put the total on a full line and align it to the right. */
   .cart-item-price {
-    width: 100%;
-    text-align: right;
-  }
-}
+    width: 100%; /* Fill the available width. */
+    text-align: right; /* Align the text to the right. */
+  } /* End .cart-item-price. */
+} /* End the 480px screen rules. */
 
 /* Login page */
 
-.login-page,
-.login-page * {
-  box-sizing: border-box;
-}
+/* Include padding and borders in the login card and form dimensions. */
+.login-page, /* Include the sign-in page wrapper. */
+.login-page * { /* Apply the declarations below to all these selectors. */
+  box-sizing: border-box; /* Include padding and borders in the declared dimensions. */
+} /* End this shared rule. */
 
+/* Give the login page a consistent backdrop and minimum height. */
 .login-page {
-  min-height: 65vh;
-  padding: 40px 4% 56px;
-  background: #f8f4e9;
-  color: #191919;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
-}
+  min-height: 65vh; /* Reserve at least 65% of the window height. */
+  padding: 40px 4% 56px; /* Pad the top by 40px, sides by 4% and bottom by 56px. */
+  background: #f8f4e9; /* Use cream for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font-family: Arial, Helvetica, sans-serif; /* Try Arial, then Helvetica, then the default sans-serif font. */
+  line-height: 1.5; /* Set line height to 1.5 times the font size. */
+} /* End .login-page. */
 
+/* Center the form in a compact white card with dark edges. */
 .login-card {
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  border: 2px solid #191919;
-  background: #fffdf7;
-  box-shadow: 8px 8px 0 #333333;
-}
+  width: 100%; /* Fill the available width. */
+  max-width: 480px; /* Limit the width to 480px. */
+  margin: 0 auto; /* Center horizontally. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  background: #fffdf7; /* Use warm white for the background. */
+  box-shadow: 8px 8px 0 #333333; /* Offset a sharp dark shadow 8px down and right. */
+} /* End .login-card. */
 
+/* Match the login header to the textured yellow used on the other pages. */
 .login-header {
-  padding: clamp(20px, 3vw, 32px);
-  border-bottom: 2px solid #191919;
-  background: var(--site-yellow);
-  background-image: url("/images/pulp-grain.svg");
-}
+  padding: clamp(20px, 3vw, 32px); /* Scale the inner space with window width, within the given limits. */
+  border-bottom: 2px solid #191919; /* Add a 2px dark line along the bottom edge. */
+  background: var(--site-yellow); /* Use the shared site yellow for the background. */
+  background-image: url("/images/pulp-grain.svg"); /* Overlay the original paper texture on the base color. */
+} /* End .login-header. */
 
+/* Give the login heading a strong size that adapts to the screen. */
 .login-title {
-  margin: 0 0 8px;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: clamp(28px, 4vw, 38px);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-}
+  margin: 0 0 8px; /* Leave 8px below and clear the other margins. */
+  font-family: "Arial Black", Arial, sans-serif; /* Try Arial Black first, then fall back to Arial or a sans-serif font. */
+  font-size: clamp(28px, 4vw, 38px); /* Scale type with the window from 28px to 38px. */
+  font-weight: 900; /* Request the heaviest available weight. */
+  line-height: 1.1; /* Set line height to 1.1 times the font size. */
+  letter-spacing: -1px; /* Tighten the space between letters by 1px. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+} /* End .login-title. */
 
+/* Keep the introductory sentence close to the login heading. */
 .login-header p {
-  margin: 0;
-  font-weight: 700;
-}
+  margin: 0; /* Remove the default outside space. */
+  font-weight: 700; /* Use bold text. */
+} /* End .login-header p. */
 
+/* Leave space between the form and the outside of the card. */
 .login-body {
-  padding: clamp(20px, 3vw, 32px);
-}
+  padding: clamp(20px, 3vw, 32px); /* Scale the inner space with window width, within the given limits. */
+} /* End .login-body. */
 
+/* Stretch the shared sign-in button across the form. */
 .login-body .profile-button {
-  width: 100%;
-}
+  width: 100%; /* Fill the available width. */
+} /* End .login-body .profile-button. */
 
+/* Separate the registration invitation from the login form. */
 .login-footer {
-  margin: 24px 0 0;
-  font-size: 14px;
-}
+  margin: 24px 0 0; /* Leave 24px above and clear the other margins. */
+  font-size: 14px; /* Set the text size to 14px. */
+} /* End .login-footer. */
 
+/* Emphasize the registration link inside the invitation. */
 .login-footer a {
-  color: inherit;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
+  color: inherit; /* Use the text color of the parent. */
+  font-weight: 700; /* Use bold text. */
+  text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
+} /* End .login-footer a. */
 
+/* Outline the control a keyboard user has selected on the login page. */
 .login-page :focus-visible {
-  outline: 3px solid #191919;
-  outline-offset: 4px;
-}
+  outline: 3px solid #191919; /* Draw a 3px focus ring without shifting the layout. */
+  outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End .login-page :focus-visible. */
 
+/* Style the forgotten-password link to match the registration link. */
 .login-forgot {
-  color: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
-
-
-
-
-
-
+  color: inherit; /* Use the text color of the parent. */
+  font-size: 14px; /* Set the text size to 14px. */
+  font-weight: 700; /* Use bold text. */
+  text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
+} /* End .login-forgot. */

@@ -1,2 +1,8 @@
+# Keep local environment variables on the developer’s machine.
 .env
+
+# npm ci recreates installed packages from the committed lockfile.
 node_modules/
+
+# Finder saves folder display preferences here on macOS.
+.DS_Store

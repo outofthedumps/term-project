@@ -1,0 +1,43 @@
+//- The home controller supplies featuredItems. This view places those products below the banner.
+//- Use the shared page frame from layout.pug.
+extends layout
+
+//- Load the reusable card definition before calling it in the loop below.
+include partials/product-card.pug
+
+//- Put the following sections into the main area of the layout.
+block content
+  //- Give the banner a labeled region of its own.
+  section.home-graphic(aria-label="History Showroom graphic")
+    //- Display the original Washington illustration.
+    //- src — Request the home graphic from the public images folder.
+    //- alt — Describe the drawing when the image cannot be seen.
+    //- ) — Finish the image tag.
+    img(
+      src="/images/Washington-home-graphic.png"
+      alt="History Showroom logo featuring George Washington as a historical relic dealer"
+    )
+
+  //- Let the Featured Relics heading name this section for assistive technology.
+  section.featured-section(aria-labelledby="featured-heading")
+    //- Keep the heading and catalog link together above the cards.
+    header.featured-header
+      //- Show the page title and give the section a heading to reference.
+      h1#featured-heading Featured Relics
+      //- Link to the full catalog at /shop.
+      a.featured-view-all(href="/shop")
+        //- Write the visible text of the link.
+        | View all relics
+        //- Show a decorative arrow without having a screen reader announce it.
+        span(aria-hidden="true") ↗
+
+    //- Group the featured cards into the grid styled by the stylesheet.
+    .featured-items
+      //- Repeat the indented lines for every product selected by the controller.
+      each item in featuredItems
+        //- Call the productCard mixin to draw this product.
+        +productCard(item)
+        //- The following else runs once if the featured list is empty.
+      else
+        //- Show the fallback message in place of the cards.
+        p.featured-empty No featured items are available yet.
