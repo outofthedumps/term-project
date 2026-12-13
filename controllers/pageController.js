@@ -1,4 +1,4 @@
-// Each controller chooses a Pug template from public/views.
+// Each controller chooses a Pug template from views.
 
 exports.home = (req, res) => {
   const allItems = require("../data/shopItems");
