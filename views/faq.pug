@@ -1,9 +1,21 @@
+//- Each details element manages its own open state. Clicking its summary reveals the answer without a script.
+//- Reuse the shared site layout.
 extends layout
 
+//- Fill the main area with the FAQ.
 block content
+  //- Apply FAQ spacing and colors to this part of the page.
   section.faq-page
+    //- Place the illustration and the list in a responsive grid.
     .faq-layout
+      //- Group the support illustration separately from the questions.
       figure.faq-graphic
+        //- Display the Lincoln illustration.
+        //- src — Load the picture from the public image directory.
+        //- alt — Describe both the headset and the caption for anyone unable to see it.
+        //- width — Give the browser the original width so it can reserve space.
+        //- height — Pair the width with the original height to preserve the drawing’s proportions.
+        //- ) — Finish the image tag.
         img.faq-image(
           src="/images/faq-image.png"
           alt="Abraham Lincoln wearing a customer support headset, with the caption: Let's keep this civil."
@@ -11,64 +23,115 @@ block content
           height="1774"
         )
 
+      //- Give the questions a section named by their heading.
       section.faq-content(aria-labelledby="faq-heading")
+        //- Group the introduction above the expandable answers.
         header.faq-header
+          //- Provide the main page title and the label for this section.
           h1#faq-heading Frequently Asked Questions
-          
 
+        //- Stack all eight questions with consistent spacing.
         .faq-list
+          //- Let the browser open and close the answer about authenticity.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about authenticity.
               span Are these actual historical artifacts?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Explain that the artifacts are fictional.
               p No. History Showroom is a parody shop with fictional relic listings. The Smithsonian can relax.
 
+          //- Let the browser open and close the answer about the Liberty Bell.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about the Liberty Bell.
               span Why is the Liberty Bell already broken?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Explain the joke about the broken bell.
               p You're looking at the premium feature. An intact one would raise more questions.
 
+          //- Let the browser open and close the answer about authentication.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about authentication.
               span Who authenticates the relics?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Reveal who wrote the certificate.
               p Our expert checks every item against the certificate he just wrote. We consider this a very efficient system.
 
+          //- Let the browser open and close the answer about payment.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about payment.
               span Can I pay with Confederate money?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Respond to the Confederate currency question.
               p We accept that you tried.
 
+          //- Let the browser open and close the answer about haunted relics.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about haunted relics.
               span What if my relic is haunted?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Give the advice about tracking down the original owner.
               p Ask the original owner for a receipt. If they start talking about tariffs, set aside the afternoon.
 
+          //- Let the browser open and close the answer about accuracy.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about accuracy.
               span How accurate are the product descriptions?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Explain the joke about the invented descriptions.
               p Every item has a story. Some even had one before we wrote the listing.
 
+          //- Let the browser open and close the answer about the manager.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about the manager.
               span Can I speak to the manager?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Identify the manager in the Lincoln joke.
               p Mr. Lincoln is currently trying to keep the team together.
 
+          //- Let the browser open and close the answer about school use.
           details.faq-item
+            //- Make the entire question the clickable control.
             summary.faq-question
+              //- Show the question about school use.
               span Can I use this website for my history class?
+              //- Let CSS draw the plus or minus sign. The browser announces the open state.
               span.faq-toggle(aria-hidden="true")
+            //- Group the text revealed when this question is open.
             .faq-answer
+              //- Explain the warning about using the shop as a source.
               p If the assignment is about unreliable sources, we're an excellent case study.

@@ -1,35 +1,70 @@
+//- The catalog combines the filter panel with a grid of reusable cards. The controller still supplies the complete list.
+//- Use the same frame as the home page.
 extends layout
 
+//- Load the productCard mixin shared with the featured list.
 include partials/product-card.pug
 
+//- Fill the main area with the shop banner and product catalog.
 block content
+  //- Group the shop illustration in a labeled region above the catalog.
   section.catalog-graphic(aria-label="Catalog graphic placeholder")
+    //- Display the catalog artwork.
+    //- src — Request the existing image using its public URL.
+    //- alt — Provide a description of the illustration for screen readers.
+    //- ) — Close the banner image tag.
     img(
       src="/images/item-catalog-image.png"
       alt="History Showroom logo featuring George Washington as a historical relic dealer"
     )
 
+  //- Use the catalog heading to identify the shopping area.
   section.catalog-page(aria-labelledby="catalog-heading")
+    //- Show the main title and supply the ID referenced by the section.
     h1#catalog-heading.catalog-title Item Catalog
 
+    //- Arrange the filter panel beside the product results on wide screens.
     .catalog-layout
+      //- Keep the filters in a separate region named by the next heading.
       aside.catalog-filters(aria-labelledby="catalog-filters-heading")
+        //- Label the controls below as filters.
         h2#catalog-filters-heading Filters
 
+        //- Prepare to send filter choices to /shop as URL parameters. Applying them is still disabled.
         form.catalog-filter-form(action="/shop" method="get" role="search" aria-label="Filter catalog")
+          //- Group the product name label and its search field.
           .catalog-filter-group
+            //- Tie the label to the input so clicking the label focuses the search box.
             label(for="catalog-name") Product name
+            //- Let the visitor enter part of a product name.
+            //- type — Use a search field so browsers can provide search controls.
+            //- name — Give the search term the same query key as the navigation search.
+            //- placeholder — Suggest what to type while the field is empty.
+            //- ) — Finish the product name field.
             input#catalog-name(
               type="search"
               name="q"
               placeholder="Search by name"
             )
 
+          //- Group both price limits under one shared label.
           fieldset.catalog-filter-group
+            //- Provide the heading that names the pair of price fields.
             legend Price
+            //- Lay the minimum and maximum fields side by side.
             .catalog-price-range
+              //- Keep the minimum label and input in one column.
               div
+                //- Name the lower limit and show its currency.
                 label(for="catalog-min-price") Min ($)
+                //- Let a visitor enter the lowest acceptable price.
+                //- type — Request a numeric value.
+                //- name — Use minPrice as the lower limit in a submitted query.
+                //- min — Flag values below zero during form validation.
+                //- step — Allow amounts in one-cent steps.
+                //- inputmode — Suggest a decimal keypad on phones.
+                //- placeholder — Show a hint of zero dollars without setting a price.
+                //- ) — Close the minimum price input.
                 input#catalog-min-price(
                   type="number"
                   name="minPrice"
@@ -39,8 +74,18 @@ block content
                   placeholder="0.00"
                 )
 
+              //- Keep the maximum label and input in the second column.
               div
+                //- Name the upper limit and show its currency.
                 label(for="catalog-max-price") Max ($)
+                //- Let a visitor enter the highest acceptable price.
+                //- type — Request a numeric value.
+                //- name — Use maxPrice as the upper limit in a submitted query.
+                //- min — Flag values below zero during form validation.
+                //- step — Accept prices in one-cent steps.
+                //- inputmode — Suggest a decimal keypad on phones.
+                //- placeholder — Explain that leaving this field blank sets no upper limit.
+                //- ) — Close the maximum price input.
                 input#catalog-max-price(
                   type="number"
                   name="maxPrice"
@@ -50,28 +95,49 @@ block content
                   placeholder="No limit"
                 )
 
+          //- Keep the period label with its dropdown.
           .catalog-filter-group
+            //- Link the text to the time period selector.
             label(for="catalog-time-period") Time period
+            //- Name the selected value timePeriod for form submission.
             select#catalog-time-period(name="timePeriod")
+              //- Show an unrestricted choice by default.
               option(value="") All time periods
+              //- Repeat once for every period supplied by the controller.
               each period in timePeriods
+                //- Use the period as both the visible label and submitted value.
                 option(value=period)= period
 
+          //- Group the category label and dropdown.
           .catalog-filter-group
+            //- Link the label to the category selector.
             label(for="catalog-category") Category
+            //- Use category as the key for the chosen group.
             select#catalog-category(name="category")
+              //- Make all categories the default choice.
               option(value="") All categories
+              //- Read each option in the controller’s category list.
               each category in categories
+                //- Display and submit the same category name.
                 option(value=category)= category
 
+          //- Keep the Apply button and Reset link together.
           .catalog-filter-actions
-            //- Enable Apply when the controller implements filtering.
+
+            //- Leave submission disabled until the shop controller handles filters.
             button.catalog-apply(type="submit" disabled) Apply filters
+            //- Load /shop with no query parameters to reset the form.
             a.catalog-reset(href="/shop") Reset
 
+      //- Label the results area so it can be found independently of the filters.
       section.catalog-results(aria-label="Catalog items")
+        //- Let CSS decide how many product columns fit.
         .catalog-grid
+          //- Visit every item in the catalog array in order.
           each item in items
+            //- Pass the current record to the same card mixin used on the home page.
             +productCard(item)
+            //- The following else handles an empty product list.
           else
+            //- Fill the grid with one message when there are no cards.
             p.catalog-empty No items are available yet.

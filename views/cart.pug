@@ -1,60 +1,105 @@
-
+//- The cart controller supplies the rows, unit count and formatted subtotal. The checkout panel is a preview.
+//- Use the shared navigation and footer.
 extends layout
 
+//- Fill the layout’s main area with the cart page.
 block content
+  //- Group the item list and checkout panel as one page.
   section.cart-page
+    //- Keep both columns inside the page width limit.
     .cart-container
+      //- Identify the page with its main heading.
       h1.cart-heading Your Cart
 
+      //- Show the items and checkout side by side when there is room.
       .cart-layout
 
-        //- Left side: cart items
+        //- Name the list area with its Cart Items heading.
         section.cart-items(aria-labelledby="cart-items-heading")
+          //- Show the heading referenced by the section above.
           h2#cart-items-heading Cart Items
 
+          //- Only draw product rows for a nonempty cart.
           if cartItems.length
+            //- Process each entry supplied by the cart controller.
             each item in cartItems
+              //- Give one product a self-contained row.
               article.cart-item
+                //- Reserve a square for the picture or the missing-image notice.
                 .cart-item-image
+                  //- Only request a picture when there is an address.
                   if item.imageUrl
+                    //- Display the current item’s picture.
+                    //- src — Load the URL stored with this cart item.
+                    //- alt — Use the product name to describe the image.
+                    //- ) — Finish the product image tag.
                     img(
                       src=item.imageUrl
                       alt=item.name
                     )
+                    //- The following else handles a missing image URL.
                   else
+                    //- Put a message in the empty image square.
                     span No image yet
 
+                //- Keep the name, description and quantity together.
                 .cart-item-details
+                  //- Show the product’s name as the row heading.
                   h3= item.name
 
+                  //- Skip the description when the cart entry has none.
                   if item.description
+                    //- Print the available description as plain text.
                     p= item.description
 
+                  //- Insert the count of this product after the quantity label.
                   p Quantity: #{item.quantity}
 
+                //- Give the cost its own space beside the details.
                 .cart-item-price
+                  //- Emphasize the formatted cost of all units on this row.
                   strong= item.lineTotalLabel
 
+            //- The following else handles an empty cart.
           else
+            //- Group the explanation and the link back to shopping.
             .cart-empty
+              //- Tell the visitor there are no items.
               h3 Nothing in your cart.
+              //- Show the shop’s empty-cart joke.
               p Apparently, you're not ready to own a piece of history.
+              //- Offer a direct route to browse products.
               a(href="/shop") Browse relics
 
-        //- Right side: checkout panel
+        //- Place checkout information in the second panel of the cart page.
         aside.cart-checkout
+          //- Give the checkout panel a heading.
           h2 Checkout
 
+          //- Group the item count and subtotal above the form.
           .checkout-summary
+            //- Show the total number of units across all rows.
             p Items: #{cartCount}
 
+            //- Keep the subtotal label beside its amount.
             .checkout-total
+              //- Identify the amount as a subtotal.
               span Subtotal
+              //- Show the formatted dollar amount supplied by the controller.
               strong= subtotalLabel
 
+          //- Group the planned checkout fields. These controls are currently disabled.
           form.checkout-form
+            //- Pair the name label with its input.
             .checkout-field
+              //- Associate the full name label with checkout-name.
               label(for="checkout-name") Full name
+              //- Preview the recipient name field.
+              //- type — Accept a single line of ordinary text.
+              //- name — Identify the field as fullName for a future submission.
+              //- placeholder — Give a sample of the requested information.
+              //- disabled — Keep the name field inactive during the preview.
+              //- ) — Finish the name field.
               input#checkout-name(
                 type="text"
                 name="fullName"
@@ -62,16 +107,31 @@ block content
                 disabled
               )
 
+            //- Group the payment label with its inactive field.
             .checkout-field
+              //- Identify where card information would go.
               label(for="checkout-card") Card information
+              //- Show the planned location of a payment control.
+              //- type — Use a single-line field for the preview.
+              //- placeholder — Explain that payment integration is still pending.
+              //- disabled — Prevent card details from being entered.
+              //- ) — Close the payment field.
               input#checkout-card(
                 type="text"
                 placeholder="Payment integration coming soon"
                 disabled
               )
 
+            //- Group the recipient’s address label and text box.
             .checkout-field
+              //- Connect the label to the address box by ID.
               label(for="checkout-address") Shipping address
+              //- Provide room for a multiline delivery address.
+              //- name — Identify this field as address.
+              //- placeholder — Show a hint inside the empty box.
+              //- rows — Reserve three visible lines of text.
+              //- disabled — Keep address entry disabled.
+              //- ) — Finish the address box.
               textarea#checkout-address(
                 name="address"
                 placeholder="Shipping address"
@@ -79,18 +139,29 @@ block content
                 disabled
               )
 
+            //- Keep the agreement checkbox beside its label.
             .checkout-terms
+              //- Show where the visitor would accept the terms.
+              //- type — Use a checkbox for a yes or no choice.
+              //- name — Give the future agreement value a field name.
+              //- disabled — Leave the checkbox inactive.
+              //- ) — Finish the checkbox.
               input#checkout-tos(
                 type="checkbox"
                 name="acceptTerms"
                 disabled
               )
+              //- Associate the agreement text with its checkbox.
               label(for="checkout-tos") I accept the Terms of Service
 
+            //- Show the planned purchase action.
+            //- type — Use a regular button that does not submit the form.
+            //- disabled — Prevent the visitor from starting a purchase.
+            //- ) — Close the attributes and display Purchase.
             button.checkout-button(
               type="button"
               disabled
             ) Purchase
 
+          //- Explain why the checkout controls cannot be used yet.
           p.checkout-notice Checkout is not available yet.
-

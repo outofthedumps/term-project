@@ -1,13 +1,25 @@
+//- The shared footer repeats key destinations and calculates its year each time the page is rendered.
+//- Apply the shared footer styles to the entire group.
 .site-footer
+  //- Keep the brand and navigation together above the copyright.
   .footer-top
+    //- Pair the site name with the parody tagline.
     .footer-brand
+      //- Return to the home page when the reader selects the site name.
       a.footer-name(href="/") History Showroom
+      //- Print the shop’s short slogan.
       p.footer-tagline Selling the past. Making up the rest.
 
+    //- Distinguish these links from the main navigation for screen readers.
     nav.footer-links(aria-label="Footer navigation")
+      //- Open the product catalog.
       a(href="/shop") Shop
+      //- Open the page explaining the project.
       a(href="/about") About
+      //- Open the questions and answers.
       a(href="/faq") FAQ
 
+  //- Put the copyright on its own line.
   p.footer-copyright
+    //- Insert the server’s current year between the copyright symbol and the site name.
     | © #{new Date().getFullYear()} History Showroom. A U.S. history parody shop.

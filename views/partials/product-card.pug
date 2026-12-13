@@ -1,36 +1,68 @@
+//- This mixin is a reusable piece of Pug. Both the home page and the shop call it with one product at a time.
+//- Define a card that accepts a single item object.
 mixin productCard(item)
+  //- Run JavaScript without printing it. A finite numeric price, including zero, is safe to format.
   - const hasPrice = typeof item.price === "number" && Number.isFinite(item.price)
 
+  //- Mark the product as an independent entry in the grid.
   article.product-card
+    //- Reserve a square for the picture and its optional badge.
     .product-card-media
+      //- Check for an image address before requesting a file.
       if item.imageUrl
+        //- Show the product illustration.
+        //- src — Read the public image path from the product record.
+        //- alt — Prefer a custom description and fall back to the product name.
+        //- loading — Let the browser delay loading images far down the page.
+        //- decoding — Allow the browser to display other content while preparing the image.
+        //- ) — Complete the image tag.
         img.product-card-image(
           src=item.imageUrl
           alt=item.imageAlt || item.name
           loading="lazy"
           decoding="async"
         )
+        //- The following else covers products without a picture.
       else
+        //- Fill the empty square with a visual placeholder.
         .product-card-placeholder(aria-hidden="true") Image coming soon
 
+      //- Check for a nonempty badge before reserving space for it.
       if item.badge
+        //- Print the label over the image. The home page supplies Featured here.
         span.product-card-badge= item.badge
 
+    //- Group the product information below the picture.
     .product-card-body
+      //- Only add the category line when a category is available.
       if item.category
+        //- Print the product group above its title.
         p.product-card-category= item.category
 
+      //- Print the name as the heading of this card.
       h2.product-card-title= item.name
 
+      //- Skip the paragraph when there is no product description.
       if item.description
+        //- Insert the product’s description as escaped text.
         p.product-card-description= item.description
 
+      //- Keep the price and the Add control together at the bottom.
       .product-card-footer
+        //- Use the price check from the start of the mixin.
         if hasPrice
+          //- Format the number in US dollars, including commas and cents.
           p.product-card-price= item.price.toLocaleString("en-US", { style: "currency", currency: "USD" })
+          //- The following else covers missing and unusable prices.
         else
+          //- Show a dash and provide a readable explanation for screen readers.
           p.product-card-price(aria-label="Price not available") —
 
+        //- Show the planned Add control for this particular item.
+        //- type — Make this a regular button so it cannot submit a surrounding form.
+        //- disabled — Keep adding items unavailable until the cart action exists.
+        //- aria-label — Include the product name so the buttons are distinguishable by sound.
+        //- ) — Close the attributes and show the short Add label.
         button.product-card-add(
           type="button"
           disabled

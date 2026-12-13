@@ -1,10 +1,23 @@
+//- This template shows the account overview and also serves as the frame for the panels in views/profile/.
+//- Use the main layout for the shared navigation and footer.
 extends layout
 
+//- Supply the account page as the main content.
 block content
+  //- Apply the profile background and page spacing.
   .profile-page
+    //- Keep the main panel and sidebar inside one bordered grid.
     .profile-shell
+      //- Group the identity header and the selected account section.
       .profile-main
+        //- Display the same identity on all account pages.
         header.profile-identity
+          //- Display the photo chosen by the controller.
+          //- src — Load the account image or the default avatar.
+          //- alt — Describe the selected image for screen readers.
+          //- width — Reserve 104 pixels of horizontal space before the photo loads.
+          //- height — Reserve the matching height for a square image.
+          //- ) — Finish the avatar tag.
           img.profile-avatar(
             src=profileUser.avatarUrl
             alt=profileUser.avatarAlt
@@ -12,120 +25,213 @@ block content
             height="104"
           )
 
+          //- Place the account name and join date together beside the photo.
           .profile-user-details
+            //- Give context to the name in the main heading.
             p.profile-eyebrow Your account
+            //- Show the username or use a generic title when the name is blank.
             h1.profile-name= profileUser.username || "Your profile"
 
+            //- Keep the join date and its label on one line when space permits.
             p.profile-joined
+              //- Make sure the controller supplied a valid date.
               if profileUser.joinedAt
+                //- Introduce the date with the word Joined.
                 | Joined
+                //- Give the browser a standard timestamp and visitors a readable date.
                 time(datetime=profileUser.joinedAt.iso)= profileUser.joinedAt.label
+                //- The following else covers an unknown or invalid join date.
               else
+                //- Show the existing placeholder instead of an invalid date.
                 | Join date will appear here.
 
+        //- Keep the section that changes separate from the permanent identity header.
         .profile-content
+          //- Use the overview below unless a child template replaces this block.
           block profileContent
+            //- First, display the recent order history.
+            //- aria-labelledby — Use the order heading as the accessible name of this section.
+            //- ) — Finish the section’s opening tag.
             section.profile-section(
               aria-labelledby="profile-orders-heading"
             )
+              //- Position the title and the optional sorting note together.
               .profile-section-heading
+                //- Give the purchase list its heading and reference ID.
                 h2#profile-orders-heading Order history
 
+                //- Show the sorting note only when purchases are present.
                 if recentOrders.length
+                  //- Explain the order chosen by the controller.
                   span.profile-meta Most recent first
 
+              //- Check that there is at least one order to list.
               if recentOrders.length
+                //- Start a list of the three most recent purchases at most.
                 ul.profile-list
+                  //- Repeat the next entry for each purchase.
                   each order in recentOrders
+                    //- Group one purchase and its products into a single list entry.
                     li.profile-order
+                      //- Keep the order number and date together.
                       .profile-order-heading
+                        //- Display the controller’s order number or fallback label.
                         h3.profile-order-title= order.number
 
+                        //- Only show a purchase date if the controller could read it.
                         if order.placedAt
+                          //- Display the purchase date as an HTML time element.
+                          //- datetime — Provide a standard timestamp that software can read.
+                          //- ) — Close the attributes and display the short date label.
                           time.profile-meta(
                             datetime=order.placedAt.iso
                           )= order.placedAt.label
 
+                      //- Skip the nested list when the order contains no products.
                       if order.items.length
+                        //- Start a separate product list inside the current order.
                         ul.profile-order-items
+                          //- Repeat the next line item for each purchased product.
                           each item in order.items
+                            //- Create one list entry for the current product.
                             li
+                              //- Insert the product name as escaped text.
                               | #{item.name}
+                              //- Show a quantity only when it passed the controller’s checks.
                               if item.quantity
+                                //- Append a multiplication sign and the number of units.
                                 |  × #{item.quantity}
 
+                      //- Place the optional status next to the order total.
                       .profile-row-footer
+                        //- Check that this order has a status label.
                         if order.status
+                          //- Print the status supplied for this purchase.
                           span.profile-status= order.status
 
+                        //- Emphasize the formatted cost of the whole order.
                         strong.profile-money Total: #{order.totalLabel}
 
+                //- The following else runs when there are no recent orders.
               else
+                //- Explain how many purchases the overview will show.
                 p.profile-empty Your three most recent purchases will appear here.
 
+            //- Next, show a preview of the shopper’s current cart.
+            //- aria-labelledby — Identify the preview by its Shopping cart heading.
+            //- ) — Complete the section’s opening tag.
             section.profile-section(
               aria-labelledby="profile-cart-heading"
             )
+              //- Keep the unit count beside the section title.
               .profile-section-heading
+                //- Provide the visible title and reference ID for the cart section.
                 h2#profile-cart-heading Shopping cart
 
+                //- Display a count only when the preview contains rows.
                 if cartItems.length
+                  //- Show the count and choose item for one unit or items for other counts.
                   span.profile-meta #{cartCount} #{cartCount === 1 ? "item" : "items"}
 
+              //- Choose between the list of products and the empty-cart message.
               if cartItems.length
+                //- Start the list of current cart entries.
                 ul.profile-list
+                  //- Visit each prepared cart row.
                   each item in cartItems
+                    //- Put one product and its total on the same row.
                     li.profile-cart-row
+                      //- Group the product name, quantity and unit price.
                       .profile-item-details
+                        //- Use the product name as the row heading.
                         h3.profile-item-name= item.name
 
+                        //- Put the quantity and individual price in the smaller text area.
                         p.profile-meta
+                          //- Show a count when known or explain that it is unavailable.
                           | Quantity: #{item.quantity || "Unavailable"}
+                          //- Separate the quantity from the price for one unit.
                           |  · Unit price: #{item.unitPriceLabel}
 
+                      //- Emphasize the total cost of all copies on this row.
                       strong.profile-money= item.lineTotalLabel
 
+                //- Put the combined cost below the product list.
                 .profile-subtotal
+                  //- Label the following amount as the subtotal.
                   span Subtotal
+                  //- Display the controller’s formatted subtotal or its fallback.
                   strong.profile-money= cartSubtotalLabel
 
+                //- The following else handles a cart with no rows.
               else
+                //- Explain where future cart entries will appear.
                 p.profile-empty Your current cart items will appear here.
 
+              //- Open the full cart page even if the preview is empty.
               a.profile-button(href="/cart") View cart
 
+            //- Finally, keep the planned tracking feature visible on the overview.
+            //- aria-labelledby — Give the section its name from the tracking heading.
+            //- ) — Finish the opening tag for the tracking section.
             section.profile-section.profile-track(
               aria-labelledby="profile-track-heading"
             )
+              //- Introduce the order tracking area.
               h2#profile-track-heading Track your order
 
+              //- Explain why tracking is unavailable and give the notice a reference ID.
               p#profile-tracking-note.profile-muted Order tracking is not available yet.
 
+              //- Display the planned tracking action.
+              //- type — Make this a regular button with no form submission.
+              //- disabled — Keep tracking unavailable while it is unfinished.
+              //- aria-describedby — Let assistive technology read the notice with the button.
+              //- ) — Finish the tag and display Track order.
               button.profile-button(
                 type="button"
                 disabled
                 aria-describedby="profile-tracking-note"
               ) Track order
 
+      //- Keep the account links visible beside the current section.
       aside.profile-sidebar
+        //- Introduce the list of account destinations.
         h2.profile-sidebar-heading Account
 
+        //- Distinguish the account links from the site-wide navigation.
         nav.profile-account-nav(aria-label="Profile sections")
+          //- Create a link for privacy preferences.
+          //- href — Request the privacy panel through the profile route.
+          //- aria-current — Mark this link as the current page only when its section is active.
+          //- ) — Close the attributes and print Privacy.
           a(
             href="/profile/privacy"
             aria-current=activeProfileSection === "privacy" ? "page" : null
           ) Privacy
 
+          //- Create a link for account security.
+          //- href — Request the security panel through the profile route.
+          //- aria-current — Mark this link as the current page only when its section is active.
+          //- ) — Close the attributes and print Security.
           a(
             href="/profile/security"
             aria-current=activeProfileSection === "security" ? "page" : null
           ) Security
 
+          //- Create a link for name and photo settings.
+          //- href — Request the settings panel through the profile route.
+          //- aria-current — Mark this link as the current page only when its section is active.
+          //- ) — Close the attributes and print Settings.
           a(
             href="/profile/settings"
             aria-current=activeProfileSection === "settings" ? "page" : null
           ) Settings
 
+          //- Create a link for saved payment summaries.
+          //- href — Request the saved cards panel through the profile route.
+          //- aria-current — Mark this link as the current page only when its section is active.
+          //- ) — Close the attributes and print Saved cards.
           a(
             href="/profile/saved-cards"
             aria-current=activeProfileSection === "saved-cards" ? "page" : null

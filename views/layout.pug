@@ -1,16 +1,30 @@
+//- Every page uses this frame. Indentation puts each tag inside the tag above it.
+//- Tell the browser to use modern HTML rules.
 doctype html
+//- Start the document and identify the language for screen readers.
 html(lang="en")
+  //- Group the settings that describe the page.
   head
+    //- Read characters as UTF-8 so symbols and accented letters display correctly.
     meta(charset="UTF-8")
+    //- Match the visible area to the device width and start at normal zoom.
     meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    //- Set the text in the browser tab.
     title History Showroom
+    //- Request the shared stylesheet through the /css route in app.js.
     link(rel="stylesheet" href="/css/style.css")
 
+  //- Begin the content visitors see.
   body
+    //- Insert the shared navigation at the top of every page.
     include partials/navbar.pug
 
+    //- Mark the central content so keyboard and screen reader users can find it.
     main
+      //- Let the page extending this layout fill this spot with its own content.
       block content
 
+    //- Mark the end of the page as the site footer.
     footer
+      //- Insert the shared links, tagline and current year.
       include partials/footer.pug
