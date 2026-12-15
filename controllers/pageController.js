@@ -1,21 +1,40 @@
+// Load the database connection from database.js
+const db = require("../database");
+
+// SQL that selects products and renames columns to match what the Pug templates expect
+const productSelect = `
+  -- Pick the columns the templates use
+    SELECT id, name, category, description, stock,
+    -- Convert cents back to dollars and call the column "price"
+    price_cents / 100.0 AS price,
+    -- Rename "image" to "imageUrl" for the templates
+    image AS imageUrl,
+    -- Keep the badge label as is
+    badge
+  -- Read from the products table
+  FROM products
+`;
 // A route calls one of these functions for each page request.
 // req holds the request. res prepares the reply. res.render fills a Pug view with data.
 
 // Home page. Look up the three featured products in the same catalog that powers /shop.
+// Home page. Look up the three featured products in the database.
 exports.home = (req, res) => { // Make the home handler available to the router.
-  const allItems = require("../data/shopItems"); // Load the array exported by data/shopItems.js.
-
   const featuredIds = [7, 9, 20]; // Choose the tea, the Area 51 tour and the ransom money, in that order.
 
-  // Build a new list in display order. Changing the badge on a copy keeps the original shop badge intact.
+  const placeholders = featuredIds.map(() => "?").join(", "); // Build "?, ?, ?" with one mark per id.
+
+  // Ask the database for just those products. The ids are passed separately to stop SQL injection.
+  const rows = db.prepare(`${productSelect} WHERE id IN (${placeholders})`).all(...featuredIds);
+
+  // Build a new list in display order, since the database may return rows in any order.
   const featuredItems = featuredIds // Start with the selected IDs.
-    .map(id => allItems.find(item => item.id === id)) // Find the matching product for each ID.
+    .map(id => rows.find(item => item.id === id)) // Find the matching row for each ID.
     .filter(Boolean) // Skip IDs that have no matching product.
     .map(item => ({ ...item, badge: "Featured" })); // Copy each product and label the copy for the home page.
 
   res.render("home", { featuredItems }); // Give home.pug the list it loops over to draw cards.
 }; // Finish the home request.
-
 // The About page contains its own text, so the template needs no extra data.
 exports.about = (req, res) => { // Expose the handler for /about.
   res.render("about"); // Render views/about.pug inside the shared layout.
@@ -291,14 +310,51 @@ exports.checkout = (req, res) => { // Expose the existing handler for /checkout.
 }; // End the checkout handler.
 
 // Shop page. Supply all products and the option lists used by the catalog controls.
+// Shop page. Supply all products from the database and the option lists used by the catalog controls.
+// Shop page. Read the filter values from the address, then query only the matching products.
 exports.shop = (req, res) => { // Expose the handler for /shop.
-  const items = require("../data/shopItems"); // Load the same product array used for featured items.
+  const q = String(req.query.q || "").trim(); // Read the search text, or use an empty string if there is none.
+  const category = String(req.query.category || "").trim(); // Read the chosen category, or use an empty string.
+  const minPrice = Number.parseFloat(req.query.minPrice); // Convert the lowest price from text to a number (NaN if blank).
+  const maxPrice = Number.parseFloat(req.query.maxPrice); // Convert the highest price from text to a number (NaN if blank).
 
-  // These empty lists leave only the default choices until filter options are supplied.
-  const timePeriods = []; // Start with no extra time-period options.
-  const categories = []; // Start with no extra category options.
+  const conditions = []; // Collect one piece of the WHERE clause for each filter that is used.
+  const params = []; // Collect the values for the ? marks, in the same order as the conditions.
 
-  res.render("item-catelog", { items, timePeriods, categories }); // Use the existing template spelling and pass in all three lists.
+  if (q) { // Only filter by text when the visitor typed something.
+    const escaped = q.replace(/[\\%_]/g, "\\$&"); // Escape %, _ and \ so they are searched literally.
+    conditions.push("(name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')"); // Match the text in the name or the description.
+    params.push(`%${escaped}%`, `%${escaped}%`); // Wrap the text in % so it can appear anywhere, once per ? mark.
+  } // End the text filter.
+
+  if (category) { // Only filter by category when one was chosen.
+    conditions.push("category = ?"); // Keep only products in exactly this category.
+    params.push(category); // Supply the category as a safe value.
+  } // End the category filter.
+
+  if (Number.isFinite(minPrice) && minPrice >= 0) { // Only use the lowest price if it is a valid number.
+    conditions.push("price_cents >= ?"); // Keep products at or above the lowest price.
+    params.push(Math.round(minPrice * 100)); // Convert dollars to cents, because the database stores cents.
+  } // End the minimum price filter.
+
+  if (Number.isFinite(maxPrice) && maxPrice >= 0) { // Only use the highest price if it is a valid number.
+    conditions.push("price_cents <= ?"); // Keep products at or below the highest price.
+    params.push(Math.round(maxPrice * 100)); // Convert dollars to cents.
+  } // End the maximum price filter.
+
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : ""; // Join the conditions, or use no WHERE at all.
+
+  const items = db.prepare(`${productSelect} ${where} ORDER BY id`).all(...params); // Run the query with the values passed separately.
+
+  const categories = db.prepare( // Ask the database which categories exist so the dropdown is always accurate.
+    "SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category" // List each category once, alphabetically.
+  ).all().map(row => row.category); // Turn the rows into a plain list of names.
+
+  const timePeriods = []; // Keep this empty for now, because products have no time period column yet.
+
+  const filters = { q, category, minPrice: req.query.minPrice || "", maxPrice: req.query.maxPrice || "" }; // Remember the choices so the form can show them again.
+
+  res.render("item-catelog", { items, timePeriods, categories, filters }); // Send everything to the template.
 }; // End the catalog handler.
 
 // Login page. This handler displays the form and does not process submitted credentials.

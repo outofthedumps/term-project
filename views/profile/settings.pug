@@ -1,79 +1,29 @@
-//- The settings panel shares the main account frame. Only the profileContent block changes.
-//- Inherit the identity header and sidebar from the profile template one folder up.
+//- The settings panel: change the username. It reuses the profile overview as its frame.
 extends ../profile
 
-//- Replace the default order and cart overview with this panel.
+//- Replace the overview sections with the settings form.
 block profileContent
-  //- Group the settings content in its own account section.
-  //- aria-labelledby — Use the heading below to label the panel for screen readers.
-  //- ) — Finish the opening tag for this section.
-  section.profile-section.profile-panel(
-    aria-labelledby="profile-settings-heading"
-  )
-    //- Link back to the order and cart overview.
-    a.profile-back(href="/profile") ← Back to profile
-
-    //- Name the settings panel and provide the ID used above.
+  //- One bordered section, named by its heading.
+  section.profile-section(aria-labelledby="profile-settings-heading")
+    //- Link back to the account overview.
+    a.profile-back(href="/profile") ← Back to account
+    //- Panel heading.
     h2#profile-settings-heading Settings
 
-    //- Prepare the profile edit form for both text and a file.
-    //- action — Point the form at the existing settings URL.
-    //- method — Choose POST for a future update handler.
-    //- enctype — Allow the browser to send an image file together with the username.
-    //- aria-describedby — Reference the intended settings notice. This version has no matching notice element.
-    //- ) — Finish the opening form tag.
-    form.profile-form(
-      action="/profile/settings"
-      method="post"
-      enctype="multipart/form-data"
-      aria-describedby="profile-settings-note"
-    )
-      //- Group the account name with its input.
+    //- Show a one-time message when the controller sent one.
+    if flash
+      //- role=alert makes screen readers announce it.
+      p.profile-notice(role="alert")= flash.message
+
+    //- Send the new username to POST /profile/settings.
+    form.profile-form(method="post" action="/profile/settings")
+      //- Keep the label and input together.
       .profile-field
-        //- Connect the Username label to the text box by ID.
-        label(for="profile-username") Username
-
-        //- Show the editable username field.
-        //- type — Use a single line of text.
-        //- name — Call this value username in a submitted form.
-        //- value — Fill the field with the account name supplied by the controller.
-        //- autocomplete — Identify this as a username for browser autofill.
-        //- placeholder — Suggest what to enter when there is no current name.
-        //- required — Require a value for a valid submission.
-        //- ) — Finish the username input.
-        input#profile-username(
-          type="text"
-          name="username"
-          value=profileUser.username
-          autocomplete="username"
-          placeholder="Choose a username"
-          required
-        )
-
-      //- Keep the image label, file picker and instructions together.
-      .profile-field
-        //- Connect the label to the file picker.
-        label(for="profile-image") Profile image
-
-        //- Show a control for choosing a new picture from the device.
-        //- type — Open the browser’s file selection dialog when activated.
-        //- name — Give the selected file the form field name avatar.
-        //- accept — Suggest PNG, JPEG and WebP files in the chooser.
-        //- ) — Finish the file control.
-        input#profile-image(
-          type="file"
-          name="avatar"
-          accept="image/png,image/jpeg,image/webp"
-        )
-
-        //- Tell the visitor which image formats to choose.
-        small.profile-help Choose a PNG, JPG, or WebP image.
-
-      //- Display the planned save action at the bottom.
-      //- type — Make this the form’s submit control.
-      //- disabled — Keep saving disabled while updates are unavailable.
-      //- ) — Finish the button and display Save changes.
-      button.profile-button(
-        type="submit"
-        disabled
-      ) Save changes
+        //- Label linked to the input by id.
+        label(for="settings-username") Username
+        //- Refill with the last typed value after a mistake, otherwise the current name.
+        input#settings-username(type="text" name="username" value=(flash && flash.values && flash.values.username) || currentUser.username required minlength="3" maxlength="30" autocomplete="username")
+        //- Hint about the rules.
+        span.profile-help 3-30 characters: letters, numbers, dots, dashes or underscores.
+      //- Submit button in the shared pink style.
+      button.profile-button(type="submit") Save username

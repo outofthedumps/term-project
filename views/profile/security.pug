@@ -1,34 +1,41 @@
-//- The security panel shares the main account frame. Only the profileContent block changes.
-//- Inherit the identity header and sidebar from the profile template one folder up.
+//- The security panel: change the password. It reuses the profile overview as its frame.
 extends ../profile
 
-//- Replace the default order and cart overview with this panel.
+//- Replace the overview sections with the password form.
 block profileContent
-  //- Group the security content in its own account section.
-  //- aria-labelledby — Use the heading below to label the panel for screen readers.
-  //- ) — Finish the opening tag for this section.
-  section.profile-section.profile-panel(
-    aria-labelledby="profile-security-heading"
-  )
-    //- Link back to the order and cart overview.
-    a.profile-back(href="/profile") ← Back to profile
-
-    //- Name the security panel and provide the ID used above.
+  //- One bordered section, named by its heading.
+  section.profile-section(aria-labelledby="profile-security-heading")
+    //- Link back to the account overview.
+    a.profile-back(href="/profile") ← Back to account
+    //- Panel heading.
     h2#profile-security-heading Security
 
-    //- Show where the account’s security options will appear.
-    p.profile-empty Your account security options will appear here.
+    //- Show a one-time message when the controller sent one.
+    if flash
+      //- role=alert makes screen readers announce it.
+      p.profile-notice(role="alert")= flash.message
 
-    //- Explain why the Change password button is unavailable.
-    p#profile-security-note.profile-muted Password changes are not available yet.
-
-    //- Show the planned security action.
-    //- type — Keep this button from submitting a form.
-    //- disabled — Leave the unfinished action inactive.
-    //- aria-describedby — Connect the control to the explanation above for screen readers.
-    //- ) — Close the tag and show Change password.
-    button.profile-button(
-      type="button"
-      disabled
-      aria-describedby="profile-security-note"
-    ) Change password
+    //- Send the passwords to POST /profile/security.
+    form.profile-form(method="post" action="/profile/security")
+      //- Current password field.
+      .profile-field
+        //- Label linked to the input by id.
+        label(for="security-current") Current password
+        //- Never refilled, for safety.
+        input#security-current(type="password" name="currentPassword" required autocomplete="current-password")
+      //- New password field.
+      .profile-field
+        //- Label linked to the input by id.
+        label(for="security-new") New password
+        //- Never refilled, for safety.
+        input#security-new(type="password" name="newPassword" required minlength="8" autocomplete="new-password")
+        //- Hint about the length rule.
+        span.profile-help At least 8 characters.
+      //- Repeat-password field.
+      .profile-field
+        //- Label linked to the input by id.
+        label(for="security-confirm") Confirm new password
+        //- Never refilled, for safety.
+        input#security-confirm(type="password" name="confirmPassword" required minlength="8" autocomplete="new-password")
+      //- Submit button in the shared pink style.
+      button.profile-button(type="submit") Change password

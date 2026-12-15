@@ -2046,3 +2046,106 @@ fieldset.catalog-filter-group {
   font-weight: 700; /* Use bold text. */
   text-underline-offset: 4px; /* Leave 4px between the text baseline and the underline. */
 } /* End .login-forgot. */
+
+/* Cart item actions: quantity box, Update button and Remove button */
+
+/* Put the quantity form and the remove form side by side, wrapping on small screens. */
+.cart-item-actions {
+  display: flex; /* Arrange the two forms in a row. */
+  flex-wrap: wrap; /* Let the forms drop to a new line if there is no room. */
+  align-items: center; /* Line the forms up along their middles. */
+  gap: 12px 16px; /* Leave 12px between rows and 16px between the forms. */
+  margin-top: 12px; /* Separate the controls from the quantity text above. */
+} /* End .cart-item-actions. */
+
+/* Keep the number box and Update button together in one row. */
+.cart-update-form {
+  display: flex; /* Arrange the number box and button in a row. */
+  align-items: center; /* Line them up along their middles. */
+  gap: 8px; /* Separate the number box from the button by 8px. */
+  margin: 0; /* Remove the default margin browsers put on forms. */
+} /* End .cart-update-form. */
+
+/* Remove the default margin from the remove form. */
+.cart-remove-form {
+  margin: 0; /* Remove the default outside space. */
+} /* End .cart-remove-form. */
+
+/* Style the quantity box like the other square inputs on the site. */
+.cart-qty-input {
+  width: 72px; /* Narrow box, since quantities are at most 10. */
+  min-height: 40px; /* Match the height of the buttons beside it. */
+  padding: 8px; /* Leave 8px inside every edge. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #fffdf7; /* Use warm white for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font: 700 14px Arial, Helvetica, sans-serif; /* Use 14px bold Arial with fallback fonts. */
+  text-align: center; /* Center the number inside the box. */
+} /* End .cart-qty-input. */
+
+/* Style Update and Remove as compact buttons with a hard shadow, like the Add button. */
+.cart-btn {
+  min-height: 40px; /* Reserve a height of at least 40px. */
+  padding: 10px 14px; /* Leave 10px inside the top and bottom, 14px at the sides. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #ff71b6; /* Use the same pink as the Add and Purchase buttons. */
+  box-shadow: 3px 3px 0 #191919; /* Offset a sharp dark shadow 3px down and right. */
+  color: #191919; /* Use near-black for the text. */
+  font: 800 12px Arial, Helvetica, sans-serif; /* Use 12px extra-bold Arial with fallback fonts. */
+  text-transform: uppercase; /* Show capitals without changing the source text. */
+  cursor: pointer; /* Show a pointing hand when the pointer is over the button. */
+} /* End .cart-btn. */
+
+/* Lighten the pink while the pointer is over the Update button. */
+.cart-btn:hover {
+  background: #ff8bc3; /* Use the same lighter pink as the FAQ and profile hovers. */
+} /* End .cart-btn:hover. */
+
+/* Make the button look pressed while it is being clicked. */
+.cart-btn:active {
+  transform: translate(3px, 3px); /* Move the button onto its shadow. */
+  box-shadow: 0 0 0 #191919; /* Remove the shadow so the button looks flat. */
+} /* End .cart-btn:active. */
+
+/* Make Remove a quieter cream button so Update stays the main action. */
+.cart-btn-remove {
+  background: #fffdf7; /* Use warm white instead of pink. */
+} /* End .cart-btn-remove. */
+
+/* Turn the Remove button yellow on hover, matching the site's accent color. */
+.cart-btn-remove:hover {
+  background: var(--site-yellow); /* Use the shared site yellow. */
+} /* End .cart-btn-remove:hover. */
+
+/* Show the same keyboard focus ring the rest of the site uses. */
+.cart-btn:focus-visible,
+.cart-qty-input:focus-visible {
+  outline: 3px solid #191919; /* Draw a 3px focus ring without shifting the layout. */
+  outline-offset: 4px; /* Leave 4px between the control and the focus ring. */
+} /* End the shared focus rule. */
+/* Navbar log out button */
+
+/* Remove the default margin browsers put on forms. */
+.site-navbar .nav-logout-form {
+  margin: 0; /* Remove the default outside space. */
+  flex-shrink: 0; /* Keep this item from being squeezed when space is tight. */
+} /* End .site-navbar .nav-logout-form. */
+
+/* Style the Log out button as a square outlined control like the search box. */
+.site-navbar .nav-logout {
+  min-height: 42px; /* Match the height of the search box. */
+  padding: 0 14px; /* Leave 14px inside the sides only. */
+  border: 2px solid #191919; /* Draw a solid 2px dark frame. */
+  border-radius: 0; /* Keep square corners. */
+  background: #fffdf7; /* Use warm white for the background. */
+  color: #191919; /* Use near-black for the text. */
+  font: 700 14px Arial, Helvetica, sans-serif; /* Use 14px bold Arial with fallback fonts. */
+  cursor: pointer; /* Show a pointing hand when the pointer is over the button. */
+} /* End .site-navbar .nav-logout. */
+
+/* Turn the button yellow when the pointer is over it. */
+.site-navbar .nav-logout:hover {
+  background: var(--site-yellow); /* Use the shared site yellow. */
+} /* End .site-navbar .nav-logout:hover. */

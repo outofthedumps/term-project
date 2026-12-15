@@ -36,8 +36,8 @@ block content
             p.profile-joined
               //- Make sure the controller supplied a valid date.
               if profileUser.joinedAt
-                //- Introduce the date with the word Joined.
-                | Joined
+                //- Introduce the date with the word Joined, followed by a non-breaking space so the date is not glued to it.
+                | Joined&nbsp;
                 //- Give the browser a standard timestamp and visitors a readable date.
                 time(datetime=profileUser.joinedAt.iso)= profileUser.joinedAt.label
                 //- The following else covers an unknown or invalid join date.

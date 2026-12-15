@@ -6,3 +6,10 @@ node_modules/
 
 # Finder saves folder display preferences here on macOS.
 .DS_Store
+
+# The local SQLite database; rebuild it with node seed.js.
+db/
+
+# SQLite temporary files created next to the database in WAL mode.
+*.db-wal
+*.db-shm

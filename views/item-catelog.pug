@@ -1,4 +1,4 @@
-//- The catalog combines the filter panel with a grid of reusable cards. The controller still supplies the complete list.
+//- The catalog combines the filter panel with a grid of reusable cards. The controller supplies the matching products and the saved filter values.
 //- Use the same frame as the home page.
 extends layout
 
@@ -30,21 +30,23 @@ block content
         //- Label the controls below as filters.
         h2#catalog-filters-heading Filters
 
-        //- Prepare to send filter choices to /shop as URL parameters. Applying them is still disabled.
+        //- Send the filter choices to /shop as URL parameters, where the controller filters the products.
         form.catalog-filter-form(action="/shop" method="get" role="search" aria-label="Filter catalog")
           //- Group the product name label and its search field.
           .catalog-filter-group
             //- Tie the label to the input so clicking the label focuses the search box.
             label(for="catalog-name") Product name
-            //- Let the visitor enter part of a product name.
+            //- Let the visitor enter part of a product name or description.
             //- type — Use a search field so browsers can provide search controls.
-            //- name — Give the search term the same query key as the navigation search.
+            //- name — Use q, the key the controller reads.
             //- placeholder — Suggest what to type while the field is empty.
+            //- value — Refill the box with the last search so it survives the reload.
             //- ) — Finish the product name field.
             input#catalog-name(
               type="search"
               name="q"
               placeholder="Search by name"
+              value=filters.q
             )
 
           //- Group both price limits under one shared label.
@@ -64,6 +66,7 @@ block content
                 //- step — Allow amounts in one-cent steps.
                 //- inputmode — Suggest a decimal keypad on phones.
                 //- placeholder — Show a hint of zero dollars without setting a price.
+                //- value — Refill the box with the last minimum after the reload.
                 //- ) — Close the minimum price input.
                 input#catalog-min-price(
                   type="number"
@@ -72,6 +75,7 @@ block content
                   step="0.01"
                   inputmode="decimal"
                   placeholder="0.00"
+                  value=filters.minPrice
                 )
 
               //- Keep the maximum label and input in the second column.
@@ -85,6 +89,7 @@ block content
                 //- step — Accept prices in one-cent steps.
                 //- inputmode — Suggest a decimal keypad on phones.
                 //- placeholder — Explain that leaving this field blank sets no upper limit.
+                //- value — Refill the box with the last maximum after the reload.
                 //- ) — Close the maximum price input.
                 input#catalog-max-price(
                   type="number"
@@ -93,9 +98,10 @@ block content
                   step="0.01"
                   inputmode="decimal"
                   placeholder="No limit"
+                  value=filters.maxPrice
                 )
 
-          //- Keep the period label with its dropdown.
+          //- Keep the period label with its dropdown. The controller does not filter by period yet, so the list is empty.
           .catalog-filter-group
             //- Link the text to the time period selector.
             label(for="catalog-time-period") Time period
@@ -116,16 +122,15 @@ block content
             select#catalog-category(name="category")
               //- Make all categories the default choice.
               option(value="") All categories
-              //- Read each option in the controller’s category list.
+              //- Read each option in the controller's category list.
               each category in categories
-                //- Display and submit the same category name.
-                option(value=category)= category
+                //- Display and submit the category name, and mark it selected if it was the last choice.
+                option(value=category selected=(category === filters.category))= category
 
           //- Keep the Apply button and Reset link together.
           .catalog-filter-actions
-
-            //- Leave submission disabled until the shop controller handles filters.
-            button.catalog-apply(type="submit" disabled) Apply filters
+            //- Submit the form to /shop so the controller can filter the products.
+            button.catalog-apply(type="submit") Apply filters
             //- Load /shop with no query parameters to reset the form.
             a.catalog-reset(href="/shop") Reset
 
@@ -139,5 +144,11 @@ block content
             +productCard(item)
             //- The following else handles an empty product list.
           else
-            //- Fill the grid with one message when there are no cards.
-            p.catalog-empty No items are available yet.
+            //- Check whether the visitor used any filter.
+            if filters.q || filters.category || filters.minPrice || filters.maxPrice
+              //- Explain that the filters, not the shop, produced the empty list.
+              p.catalog-empty No items match those filters. Try widening them or press Reset.
+            //- The following else handles a shop with no products at all.
+            else
+              //- Tell the visitor the shop has nothing yet.
+              p.catalog-empty No items are available yet.

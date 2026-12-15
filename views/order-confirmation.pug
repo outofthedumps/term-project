@@ -1,0 +1,45 @@
+//- The receipt shown after a successful purchase. It reuses the login card styles.
+extends layout
+
+//- Fill the layout's main area with the receipt.
+block content
+  //- Use the same page wrapper as the login page.
+  section.login-page
+    //- Center the receipt in a card.
+    .login-card
+      //- Yellow textured header.
+      header.login-header
+        //- Main heading with the order number.
+        h1.login-title Order ##{order.id}
+        //- Thank-you line under the heading.
+        p Thank you for your purchase.
+      //- Padded area that holds the details.
+      .login-body
+        //- List every product in the order.
+        ul.profile-list
+          //- Repeat for each line of the order.
+          each item in items
+            //- One product and its line total on the same row.
+            li.profile-cart-row
+              //- Name, quantity and unit price.
+              .profile-item-details
+                //- Product name as the row heading.
+                h3.profile-item-name= item.name
+                //- Smaller text with quantity and price per unit.
+                p.profile-meta Quantity: #{item.quantity} · Unit price: #{item.unitPriceLabel}
+              //- Cost of all units on this row.
+              strong.profile-money= item.lineTotalLabel
+        //- Total below the list, using the subtotal styling.
+        .profile-subtotal
+          //- Label for the amount.
+          span Total
+          //- The order total.
+          strong.profile-money= order.totalLabel
+        //- Where the order is going.
+        p.profile-meta Shipping to #{order.shipping_name}
+        //- The address, kept on its own line.
+        p.profile-meta= order.shipping_address
+        //- Order status.
+        p.profile-meta Status: #{order.status}
+        //- Button back to the account overview.
+        a.profile-button(href="/profile") View my account

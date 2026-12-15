@@ -2,6 +2,8 @@
 const express = require("express"); // Load the library that handles web requests.
 const path = require("node:path"); // Build file paths that work across operating systems.
 const pageRoutes = require("./routes/pageRoutes"); // Load the list of URLs and their handlers.
+const db = require("./database"); // Load database.js so the database file and tables are created when the server starts
+const session = require("express-session"); // Load the library that gives each visitor a session cookie.
 
 function createApp() { // Build a new copy of the Express application.
   const app = express(); // Create the application that receives requests.
@@ -14,7 +16,32 @@ function createApp() { // Build a new copy of the Express application.
   // Check the two public asset folders first, then try the page routes in order.
   app.use("/css", express.static(path.join(publicDirectory, "css"))); // Map stylesheet URLs to public/css.
   app.use("/images", express.static(path.join(publicDirectory, "images"))); // Map picture URLs to public/images.
-  app.use("/", pageRoutes); // Let the router handle page requests such as /shop.
+   // Read data from submitted HTML forms so the cart handlers can use req.body.
+  app.use(express.urlencoded({ extended: true }));
+
+  // Give each visitor a session, stored in server memory while the server runs.
+  app.use(session({
+    // Secret used to sign the cookie; a real deployment should set SESSION_SECRET.
+    secret: process.env.SESSION_SECRET || "dev-only-secret-change-me",
+    // Don't re-save a session that nothing changed.
+    resave: false,
+    // Don't create a session until something (like a cart) is saved in it.
+    saveUninitialized: false,
+    // Hide the cookie from page scripts and don't send it on cross-site requests.
+    cookie: { httpOnly: true, sameSite: "lax" }
+  }));
+
+    // Fill res.locals.currentUser from the session on every page.
+  app.use(require("./middleware/user"));
+
+  // Make one-time messages (such as checkout errors) available to every page.
+  app.use(require("./middleware/flash"));
+
+  // Fill res.locals.cartItems and cartCount from the database or session on every page.
+  app.use(require("./middleware/cart"));
+
+  // Let the router handle page requests such as /shop and the cart forms.
+  app.use("/", pageRoutes);
 
   // Build a fallback page directly so an error in a Pug file cannot block the error message.
   function sendErrorPage(res, status, title, message) { // Accept a response, HTTP code and two short messages.

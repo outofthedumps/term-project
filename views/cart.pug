@@ -54,6 +54,22 @@ block content
 
                   //- Insert the count of this product after the quantity label.
                   p Quantity: #{item.quantity}
+                                    //- Wrapper that lines the quantity box and both buttons up in one row
+                  .cart-item-actions
+                    //- Form that sets an exact quantity for this row
+                    form.cart-update-form(method="post" action="/cart/update")
+                      //- Hidden field naming the product
+                      input(type="hidden" name="productId" value=item.id)
+                      //- Number box starting at the current quantity (0 removes the item)
+                      input.cart-qty-input(type="number" name="quantity" min="0" max="10" value=item.quantity aria-label="Quantity of " + item.name)
+                      //- Button that saves the new quantity
+                      button.cart-btn(type="submit") Update
+                    //- Form that removes this row completely
+                    form.cart-remove-form(method="post" action="/cart/remove")
+                      //- Hidden field naming the product
+                      input(type="hidden" name="productId" value=item.id)
+                      //- Button that removes the product, styled as the quieter secondary button
+                      button.cart-btn.cart-btn-remove(type="submit") Remove
 
                 //- Give the cost its own space beside the details.
                 .cart-item-price
@@ -71,6 +87,10 @@ block content
               //- Offer a direct route to browse products.
               a(href="/shop") Browse relics
 
+        
+
+          //- Explain why the checkout controls cannot be used yet.
+          p.checkout-notice Checkout is not available yet.
         //- Place checkout information in the second panel of the cart page.
         aside.cart-checkout
           //- Give the checkout panel a heading.
@@ -88,80 +108,68 @@ block content
               //- Show the formatted dollar amount supplied by the controller.
               strong= subtotalLabel
 
-          //- Group the planned checkout fields. These controls are currently disabled.
-          form.checkout-form
-            //- Pair the name label with its input.
-            .checkout-field
-              //- Associate the full name label with checkout-name.
-              label(for="checkout-name") Full name
-              //- Preview the recipient name field.
-              //- type — Accept a single line of ordinary text.
-              //- name — Identify the field as fullName for a future submission.
-              //- placeholder — Give a sample of the requested information.
-              //- disabled — Keep the name field inactive during the preview.
-              //- ) — Finish the name field.
-              input#checkout-name(
-                type="text"
-                name="fullName"
-                placeholder="Your name"
-                disabled
-              )
+          //- Show a one-time message, such as an out-of-stock warning, when the controller sent one.
+          if flash
+            //- role=alert makes screen readers announce the message.
+            p.profile-notice(role="alert")= flash.message
 
-            //- Group the payment label with its inactive field.
-            .checkout-field
-              //- Identify where card information would go.
-              label(for="checkout-card") Card information
-              //- Show the planned location of a payment control.
-              //- type — Use a single-line field for the preview.
-              //- placeholder — Explain that payment integration is still pending.
-              //- disabled — Prevent card details from being entered.
-              //- ) — Close the payment field.
-              input#checkout-card(
-                type="text"
-                placeholder="Payment integration coming soon"
-                disabled
-              )
+          //- Only logged-in visitors can buy, because orders belong to an account.
+          if !currentUser
+            //- Explain why the form is hidden.
+            p.checkout-notice Please log in to check out.
+            //- Link to the login page, styled as the shared pink button.
+            a.profile-button(href="/login") Log in
+          //- The following else covers logged-in visitors.
+          else
+            //- Send the details to POST /checkout when the button is clicked.
+            form.checkout-form(method="post" action="/checkout")
+              //- Pair the name label with its input.
+              .checkout-field
+                //- Associate the label with the input below.
+                label(for="checkout-name") Full name
+                //- Ask for the recipient name, refilled if the form had a problem.
+                input#checkout-name(
+                  type="text"
+                  name="fullName"
+                  placeholder="Your name"
+                  required
+                  maxlength="100"
+                  value=(flash && flash.values ? flash.values.fullName : "")
+                )
 
-            //- Group the recipient’s address label and text box.
-            .checkout-field
-              //- Connect the label to the address box by ID.
-              label(for="checkout-address") Shipping address
-              //- Provide room for a multiline delivery address.
-              //- name — Identify this field as address.
-              //- placeholder — Show a hint inside the empty box.
-              //- rows — Reserve three visible lines of text.
-              //- disabled — Keep address entry disabled.
-              //- ) — Finish the address box.
-              textarea#checkout-address(
-                name="address"
-                placeholder="Shipping address"
-                rows="3"
-                disabled
-              )
+              //- Keep the payment placeholder, which stays disabled until real payments exist.
+              .checkout-field
+                //- Identify where card information would go.
+                label(for="checkout-card") Card information
+                //- Disabled on purpose: no card details are collected.
+                input#checkout-card(
+                  type="text"
+                  placeholder="Payment integration coming soon"
+                  disabled
+                )
 
-            //- Keep the agreement checkbox beside its label.
-            .checkout-terms
-              //- Show where the visitor would accept the terms.
-              //- type — Use a checkbox for a yes or no choice.
-              //- name — Give the future agreement value a field name.
-              //- disabled — Leave the checkbox inactive.
-              //- ) — Finish the checkbox.
-              input#checkout-tos(
-                type="checkbox"
-                name="acceptTerms"
-                disabled
-              )
-              //- Associate the agreement text with its checkbox.
-              label(for="checkout-tos") I accept the Terms of Service
+              //- Group the address label and text box.
+              .checkout-field
+                //- Connect the label to the address box by ID.
+                label(for="checkout-address") Shipping address
+                //- Multiline address box, refilled if the form had a problem.
+                textarea#checkout-address(
+                  name="address"
+                  placeholder="Shipping address"
+                  rows="3"
+                  required
+                  maxlength="500"
+                )= (flash && flash.values ? flash.values.address : "")
 
-            //- Show the planned purchase action.
-            //- type — Use a regular button that does not submit the form.
-            //- disabled — Prevent the visitor from starting a purchase.
-            //- ) — Close the attributes and display Purchase.
-            button.checkout-button(
-              type="button"
-              disabled
-            ) Purchase
+              //- Keep the agreement checkbox beside its label.
+              .checkout-terms
+                //- A checkbox the visitor must tick to continue.
+                input#checkout-tos(type="checkbox" name="acceptTerms" required)
+                //- Associate the agreement text with its checkbox.
+                label(for="checkout-tos") I accept the Terms of Service
 
-          //- Explain why the checkout controls cannot be used yet.
-          p.checkout-notice Checkout is not available yet.
+              //- Submit the order; disabled when the cart is empty.
+              button.checkout-button(type="submit" disabled=!cartItems.length) Place order
+
+            //- Be honest that no money changes hands yet.
+            p.checkout-notice No payment is taken yet. Orders are recorded without charging a card.

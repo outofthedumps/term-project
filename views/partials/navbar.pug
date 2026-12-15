@@ -29,7 +29,7 @@ nav.site-navbar(aria-label="Main navigation")
 
   //- Group search, account access and the cart on the same side of the bar.
   .nav-actions
-    //- Send a GET query to /shop. The current controller still lists all products.
+    //- Send a GET query to /shop, where the controller filters the products by the search text.
     form.nav-search(action="/shop" method="get" role="search")
       //- Create a search box inside the form.
       //- type — Give browsers the built-in search field controls.
@@ -52,14 +52,32 @@ nav.site-navbar(aria-label="Main navigation")
           //- Draw the short diagonal handle.
           path(d="m16 16 5 5")
 
-    //- Open the profile and name the icon-only link for screen readers.
-    a.icon-link(href="/profile" aria-label="User profile")
-      //- Start the account outline using the same 24-unit drawing area as the other icons.
-      svg.icon(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false")
-        //- Draw the head as a small circle.
-        circle(cx="12" cy="7" r="4")
-        //- Draw the curved shoulders under the head.
-        path(d="M4 21v-2a8 8 0 0 1 16 0v2")
+    //- Show different account controls depending on whether someone is logged in.
+    if currentUser
+      //- Open the profile page and name the icon-only link, including the username, for screen readers.
+      a.icon-link(href="/profile" aria-label="Profile for " + currentUser.username)
+        //- Start the account outline using the same 24-unit drawing area as the other icons.
+        svg.icon(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false")
+          //- Draw the head as a small circle.
+          circle(cx="12" cy="7" r="4")
+          //- Draw the curved shoulders under the head.
+          path(d="M4 21v-2a8 8 0 0 1 16 0v2")
+      //- Log out with a POST form, so a stray link cannot end someone's session.
+      form.nav-logout-form(method="post" action="/logout")
+        //- Submit button that ends the session.
+        button.nav-logout(type="submit") Log out
+    //- The following else covers visitors who are not logged in.
+    else
+      //- Send visitors to the login page and name the icon-only link for screen readers.
+      a.icon-link(href="/login" aria-label="Log in")
+        //- Start the account outline using the same 24-unit drawing area as the other icons.
+        svg.icon(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false")
+          //- Draw the head as a small circle.
+          circle(cx="12" cy="7" r="4")
+          //- Draw the curved shoulders under the head.
+          path(d="M4 21v-2a8 8 0 0 1 16 0v2")
+        //- Show the words beside the icon so the purpose is obvious.
+        span Log in
 
     //- Open the cart and announce its count with the correct singular or plural word.
     a.icon-link.cart-link(href="/cart" aria-label="Shopping cart, " + navbarCartCount + (navbarCartCount === 1 ? " item" : " items"))

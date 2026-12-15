@@ -58,13 +58,13 @@ mixin productCard(item)
           //- Show a dash and provide a readable explanation for screen readers.
           p.product-card-price(aria-label="Price not available") —
 
-        //- Show the planned Add control for this particular item.
-        //- type — Make this a regular button so it cannot submit a surrounding form.
-        //- disabled — Keep adding items unavailable until the cart action exists.
-        //- aria-label — Include the product name so the buttons are distinguishable by sound.
-        //- ) — Close the attributes and show the short Add label.
-        button.product-card-add(
-          type="button"
-          disabled
-          aria-label="Add " + item.name + " to cart"
-        ) Add +
+                //- A form that sends a POST request to the cart route when the button is clicked
+        form(method="post" action="/cart/add")
+          //- Hidden field that tells the server which product to add
+          input(type="hidden" name="productId" value=item.id)
+          //- Submit button; it is disabled only when the product has 0 in stock
+          button.product-card-add(
+            type="submit"
+            disabled=(item.stock === 0)
+            aria-label="Add " + item.name + " to cart"
+          ) Add +

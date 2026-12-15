@@ -1,0 +1,59 @@
+//- The sign-up page. It reuses the login page styles so both pages look alike.
+extends layout
+
+//- Fill the layout's main area with the registration card.
+block content
+  //- Use the same page wrapper as the login page.
+  section.login-page
+    //- Center the form in a card.
+    .login-card
+      //- Yellow textured header, like the login page.
+      .login-header
+        //- Main heading for the page.
+        h1.login-title Create account
+        //- Short welcome line under the heading.
+        p Join the History Showroom.
+      //- Padded area that holds the form.
+      .login-body
+        //- Only draw the error box when the controller found problems.
+        if errors && errors.length
+          //- role=alert makes screen readers announce the messages.
+          .profile-notice(role="alert")
+            //- Show each problem on its own line.
+            each message in errors
+              //- Print one message as plain text.
+              p= message
+        //- Send the fields to POST /register.
+        form.profile-form(method="post" action="/register")
+          //- Username field.
+          .profile-field
+            //- Label linked to the input.
+            label(for="register-username") Username
+            //- Refill with the last value if the form is shown again.
+            input#register-username(type="text" name="username" value=values.username required minlength="3" maxlength="30" autocomplete="username")
+          //- Email field.
+          .profile-field
+            //- Label linked to the input.
+            label(for="register-email") Email
+            //- Refill with the last value if the form is shown again.
+            input#register-email(type="email" name="email" value=values.email required autocomplete="email")
+          //- Password field.
+          .profile-field
+            //- Label linked to the input.
+            label(for="register-password") Password
+            //- Never refilled, for safety.
+            input#register-password(type="password" name="password" required minlength="8" autocomplete="new-password")
+            //- Hint about the length rule.
+            span.profile-help At least 8 characters.
+          //- Repeat-password field.
+          .profile-field
+            //- Label linked to the input.
+            label(for="register-confirm") Confirm password
+            //- Never refilled, for safety.
+            input#register-confirm(type="password" name="confirmPassword" required minlength="8" autocomplete="new-password")
+          //- Submit button in the shared pink style.
+          button.profile-button(type="submit") Create account
+        //- Link for people who already have an account.
+        p.login-footer Already have an account? 
+          //- Takes them to the sign-in page.
+          a(href="/login") Sign in
