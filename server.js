@@ -3,7 +3,8 @@ const createApp = require("./app"); // Load the function that sets up Express.
 
 // Allow a developer or hosting service to choose where the site listens.
 const port = Number(process.env.PORT || 3000); // Convert the port setting to a number, defaulting to 3000.
-const host = process.env.HOST || "127.0.0.1"; // By default, accept requests only from this computer.
+// Listen on all addresses when running in production, otherwise only on this computer
+const host = process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 
 // Port 0 asks the operating system to choose a free port, which is useful for tests.
 if (!Number.isInteger(port) || port < 0 || port > 65535) { // Reject fractions and out-of-range ports.

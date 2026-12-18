@@ -20,15 +20,16 @@ function createApp() { // Build a new copy of the Express application.
   app.use(express.urlencoded({ extended: true }));
 
   // Give each visitor a session, stored in server memory while the server runs.
+    // Give each visitor a session, stored in server memory while the server runs.
   app.use(session({
-    // Secret used to sign the cookie; a real deployment should set SESSION_SECRET.
+    // Secret used to sign the cookie; the host sets SESSION_SECRET.
     secret: process.env.SESSION_SECRET || "dev-only-secret-change-me",
     // Don't re-save a session that nothing changed.
     resave: false,
     // Don't create a session until something (like a cart) is saved in it.
     saveUninitialized: false,
-    // Hide the cookie from page scripts and don't send it on cross-site requests.
-    cookie: { httpOnly: true, sameSite: "lax" }
+    // Hide the cookie from page scripts, block cross-site sends, and require HTTPS in production.
+    cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" }
   }));
 
     // Fill res.locals.currentUser from the session on every page.
